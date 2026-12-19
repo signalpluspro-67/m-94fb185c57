@@ -1,0 +1,84 @@
+/* Design v2 (flag design2) : Markets. Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte. */
+
+/* ===== Market map (/heatmap) : les étiquettes de tuile portent une taille posée par le serveur et par le JS
+   (clamp en vw, de 4 px à 26 px). Ici : taille en unités du conteneur (la tuile), plancher de 11 px ;
+   une étiquette qui ne tient pas n'est pas affichée (la tuile reste, le survol donne le nom). ===== */
+html[data-ds="2"] .mk-map>a[data-mt],html[data-ds="2"] .ds-map>a[data-mt]{container-type:size}
+html[data-ds="2"] .mk-map>a[data-mt] [style*="clamp(8px"],html[data-ds="2"] .ds-map>a[data-mt] [style*="clamp(8px"]{font-size:max(var(--pi-t11),min(19cqw,1.625rem))!important}
+html[data-ds="2"] .mk-map>a[data-mt] [style*="clamp(7px"],html[data-ds="2"] .ds-map>a[data-mt] [style*="clamp(7px"]{font-size:max(var(--pi-t11),min(11cqw,.875rem))!important}
+html[data-ds="2"] .mk-map>a[data-mt] [style*=".55em"],html[data-ds="2"] .ds-map>a[data-mt] [style*=".55em"],
+html[data-ds="2"] .mk-map>a[data-mt] [style*="clamp(4px"],html[data-ds="2"] .ds-map>a[data-mt] [style*="clamp(4px"]{font-size:var(--pi-t11)!important}
+@container (max-width:35px){html[data-ds="2"] [data-mt]>span{display:none!important}}
+@container (max-height:17px){html[data-ds="2"] [data-mt]>span{display:none!important}}
+@container (max-width:47px){html[data-ds="2"] [data-mt]>span:nth-child(2){display:none!important}}
+@container (max-height:40px){html[data-ds="2"] [data-mt]>span:nth-child(2){display:none!important}}
+@container (max-width:62px){html[data-ds="2"] [data-mt]>span>[aria-hidden]{display:none!important}}
+/* étiquette de secteur : plancher de 11 px, masquée quand le secteur est trop étroit pour la lire */
+html[data-ds="2"] .mk-map>div[style*="clamp(6px"],html[data-ds="2"] .mk-map [data-labels]>div[style*="clamp(6px"],
+html[data-ds="2"] .ds-map>div[style*="clamp(6px"]{font-size:var(--pi-t11)!important;container-type:inline-size}
+@container (max-width:58px){html[data-ds="2"] div[style*="clamp(6px"]>span{display:none!important}}
+
+/* ===== Communs aux pages Markets ===== */
+/* valeur absente : case vide, jamais une ligne de points */
+html[data-ds="2"] .ds-nil{display:none}
+/* un filtre, un dessin : les liens de filtre qui portent aussi des classes Tailwind de l'ancien dessin */
+html[data-ds="2"] .ds-chip{font-weight:400;line-height:1.4;text-decoration:none}
+html[data-ds="2"] .ds-chip.on{font-weight:600}
+html[data-ds="2"] .ds-chip:hover{color:rgb(var(--pi-ink));background:rgb(var(--pi-hover) / .6)}
+html[data-ds="2"] .ds-chip.on:hover{color:rgb(var(--pi-accent-ink));background:rgb(var(--pi-accent) / .16)}
+html[data-ds="2"] .ds-chip .opacity-60,html[data-ds="2"] .ds-chip .opacity-70{opacity:1;color:rgb(var(--pi-ink-3));font-variant-numeric:tabular-nums}
+/* légende des cases teintées (macros partagées, balisage inchangé) : tout sur une ou deux lignes */
+html[data-ds="2"] .ds-legend-tight .heat-legends{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 26px;margin:10px 0 0!important}
+html[data-ds="2"] .ds-legend-tight .heat-legend{margin:0!important;flex-wrap:nowrap!important}
+html[data-ds="2"] .ds-legend-tight .heat-legend{order:1}
+html[data-ds="2"] .ds-legend-tight .heat-legend>span[style*="min-width"]{min-width:1.4rem!important}
+html[data-ds="2"] .ds-legend-tight .heat-legends>div:not(.heat-legend){order:2;margin:0!important;align-self:center;font-size:var(--pi-t11);color:rgb(var(--pi-ink-3))}
+
+/* ===== Rates ===== */
+/* dernier mouvement d'une banque centrale : un écart de taux, pas un gain ni une perte */
+html[data-ds="2"] #central-banks .text-bad,html[data-ds="2"] #central-banks .text-good{color:rgb(var(--pi-ink))}
+/* graphiques SVG dont la taille de texte est un attribut (unités du dessin) : plancher de 11 px à l'écran.
+   Téléphone : le dessin garde une largeur minimale et défile dans sa carte plutôt que de rétrécir le texte. */
+html[data-ds="2"] .ds-scrollx{overflow-x:auto}
+html[data-ds="2"] .ds-scrollx>svg{min-width:640px}
+html[data-ds="2"] .ds-scrollx>svg[font-size="10"]{font-size:var(--pi-t11)}
+@media (max-width:1023.98px){html[data-ds="2"] .ds-scrollx>svg[font-size="10"]{font-size:.85rem}}
+@media (max-width:1023.98px){html[data-ds="2"] .ds-scrollx>svg text[font-size="9.5"]{font-size:.8rem}}
+
+/* ===== Sectors : le même écart n'est écrit qu'une fois au premier écran (la phrase de lecture) ; le bandeau de
+   rotation garde son verdict, sans l'écart ; état en encre neutre, la couleur reste aux hausses et aux baisses ===== */
+html[data-ds="2"] .ds-dup{display:none}
+html[data-ds="2"] .ds-rot{background:rgb(var(--pi-band));border-color:rgb(var(--pi-border))}
+html[data-ds="2"] .ds-rot .text-good,html[data-ds="2"] .ds-rot .text-bad{color:rgb(var(--pi-ink))}
+html[data-ds="2"] .grid>div[class*="bg-bad/20"].text-bad,html[data-ds="2"] .grid>div[class*="bg-good/20"].text-good{color:rgb(var(--pi-ink))}
+/* graphiques SVG dont chaque étiquette porte font-size="9" (viewBox de 900) */
+@media (max-width:1023.98px){html[data-ds="2"] .ds-scrollx>svg text[font-size="9"]{font-size:1.1rem}}
+
+/* ===== Trends : les 50 premières lignes, « Show all » pour le reste ; au téléphone, « vs fair » et « Channel »
+   viennent juste après le nom (Price, Trend, 1Y line et Fair value passent sous le pli du bureau seulement) ===== */
+html[data-ds="2"] #tr-table tr.tr-more{display:none}
+html[data-ds="2"] #tr-table.tr-all tr.tr-more:not([hidden]){display:table-row}
+@media (max-width:639.98px){
+  html[data-ds="2"] #tr-table :is(th,td):nth-child(3),html[data-ds="2"] #tr-table :is(th,td):nth-child(5),
+  html[data-ds="2"] #tr-table :is(th,td):nth-child(6),html[data-ds="2"] #tr-table :is(th,td):nth-child(7){display:none}
+}
+
+/* ===== Economy : un écart de taux de banque centrale est une information, pas un gain ; un régime est une étiquette neutre ===== */
+html[data-ds="2"] .ds-ink{color:rgb(var(--pi-ink))}
+html[data-ds="2"] .ds-pt.rounded-full{border-color:transparent;font-weight:600;letter-spacing:.04em}
+
+/* ===== Calls et puts : cyan et sable (cp-call, cp-put), jamais vert et rouge ===== */
+html[data-ds="2"] .ds-cp{display:inline-block;padding:0 6px;border-radius:4px;line-height:1.5}
+html[data-ds="2"] .ds-seg{border:0;gap:6px;overflow:visible;background:none}
+
+/* ===== FX : graphique de corrélation dessiné par le JS (viewBox de 1000) : largeur minimale et défilement au téléphone ===== */
+@media (max-width:1023.98px){
+  html[data-ds="2"] #fx-corr{overflow-x:auto}
+  html[data-ds="2"] #fx-corr>svg{min-width:760px}
+  html[data-ds="2"] #fx-corr>svg text{font-size:1rem}
+}
+
+/* ===== Crypto : étiquettes de tuile de crypto-flow.css (.68rem) au plancher de 11 px ===== */
+html[data-ds="2"] .cf-stat .l{font-size:var(--pi-t11)}
+html[data-ds="2"] .cf-est b,html[data-ds="2"] .cf-liq-tag{font-size:var(--pi-t11)}

@@ -1,0 +1,87 @@
+/* Design v2 (flag design2) : la fiche d'un titre (/name, /quote). Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte. */
+
+/* ── 1. Tête : le nom en titre, ticker et bourse en ligne discrète, le prix en chiffre héros, la variation à côté ── */
+html[data-ds="2"] .nm-name{font-family:var(--pi-font-serif);font-weight:600;font-size:var(--pi-t28);line-height:1.15;letter-spacing:-.01em;color:rgb(var(--pi-ink));margin:0}
+html[data-ds="2"] .nm-idline{margin-top:5px}
+html[data-ds="2"] .nm-idline a{color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .nm-idline a:hover{color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .nm-tk{font-weight:600;color:rgb(var(--pi-ink))}
+html[data-ds="2"] .nm-pxb{display:grid;grid-template-columns:auto auto;justify-content:end;align-items:baseline;column-gap:10px}
+html[data-ds="2"] .nm-pxb>*{grid-column:1 / -1}
+html[data-ds="2"] .nm-pxb>[data-coh="name-prix"]{grid-column:1;grid-row:1}
+html[data-ds="2"] .nm-pxb>[data-coh="name-var"]{grid-column:2;grid-row:1;margin:0;font-size:var(--pi-t16)}
+html[data-ds="2"] .nm-pxb>.text-xs{font-size:var(--pi-t12);color:rgb(var(--pi-ink-3))}
+@media (max-width:639px){
+  html[data-ds="2"] .nm-pxb{justify-content:start;order:-1}
+  html[data-ds="2"] .nm-px{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+  html[data-ds="2"] .nm-px>.nm-spark svg{max-width:100%}
+  html[data-ds="2"] .nm-name{font-size:var(--pi-t20)}
+}
+
+/* ── 2. Onglets de la fiche : au téléphone, une ombre au bord dit qu'il en reste à droite (ou à gauche) ── */
+html[data-ds="2"] .nx-bar .name-tabs{
+  background:
+    linear-gradient(90deg,rgb(var(--pi-bg)) 30%,rgb(var(--pi-bg) / 0)) left center / 28px 100%,
+    linear-gradient(90deg,rgb(var(--pi-bg) / 0),rgb(var(--pi-bg)) 70%) right center / 28px 100%,
+    radial-gradient(farthest-side at 0 50%,rgb(var(--pi-ink) / .32),rgb(var(--pi-ink) / 0)) left center / 16px 100%,
+    radial-gradient(farthest-side at 100% 50%,rgb(var(--pi-ink) / .32),rgb(var(--pi-ink) / 0)) right center / 16px 100%;
+  background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
+html[data-ds="2"] .nx-bar .name-tab{white-space:nowrap}
+
+/* ── 3. Key data : des paires libellé discret et valeur forte, trois colonnes au bureau, une au téléphone ── */
+html[data-ds="2"] #key-data-title{font-size:var(--pi-t14);font-weight:600;text-transform:none;letter-spacing:0;color:rgb(var(--pi-ink))}
+html[data-ds="2"] #key-data .kd-box{border-radius:8px}
+html[data-ds="2"] #key-data .kd-grid{grid-template-columns:minmax(0,1fr);column-gap:28px;margin:0 0 -1px;padding:2px 14px}
+@media (min-width:640px){html[data-ds="2"] #key-data .kd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){html[data-ds="2"] #key-data .kd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html[data-ds="2"] #key-data .kd-c{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;column-gap:6px;padding:7px 0;box-shadow:none;border-bottom:1px solid rgb(var(--pi-grid))}
+html[data-ds="2"] #key-data .kd-c dt{margin-right:auto;padding-right:10px;font-size:var(--pi-t13);text-transform:none;letter-spacing:0;color:rgb(var(--pi-ink-mute));overflow-wrap:normal}
+html[data-ds="2"] #key-data .kd-c dd{font-size:var(--pi-t13);overflow-wrap:normal;text-align:right}
+html[data-ds="2"] #key-data .kd-c dd+dd{margin:0;font-size:var(--pi-t12);font-weight:400;color:rgb(var(--pi-ink-3));line-height:inherit}
+
+/* ── 4. Verdict et signes : la phrase en serif, chaque signe = un point de couleur et le texte en encre ── */
+html[data-ds="2"] p.ds-verdict{margin-bottom:14px}
+html[data-ds="2"] .nm-signs>div{gap:4px 18px}
+html[data-ds="2"] .nm-signs>div>span:first-child{width:auto;min-width:7.5rem;white-space:nowrap;text-transform:none;letter-spacing:0;font-size:var(--pi-t12);color:rgb(var(--pi-ink-mute))!important}
+html[data-ds="2"] .nm-signs span.rounded-full,html[data-ds="2"] body.has-side main .nm-signs span.rounded-full[class*="bg-"]{display:inline-flex;align-items:baseline;gap:7px;padding:0!important;border:0!important;border-radius:0;box-shadow:none!important;background:none!important;color:rgb(var(--pi-ink))!important;font-weight:400!important;font-size:var(--pi-t13);line-height:1.5}
+html[data-ds="2"] .nm-signs span.rounded-full::before{content:"";width:8px;height:8px;border-radius:9px;flex:none;transform:translateY(-1px);background:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .nm-signs span.bg-good\/10::before{background:rgb(var(--pi-good))}
+html[data-ds="2"] .nm-signs span.bg-bad\/10::before{background:rgb(var(--pi-bad))}
+
+/* ── 5. Stock Checkup : Neutral en gris (point et mot), Pass vert, Fail rouge ── */
+html[data-ds="2"] #stock-checkup .bg-warn{background-color:rgb(var(--pi-ink-3))!important}
+html[data-ds="2"] #stock-checkup .text-warn{color:rgb(var(--pi-ink-mute))!important}
+html[data-ds="2"] #stock-checkup .w-2\.5.h-2\.5{width:8px;height:8px}
+
+/* ── 6. « Where it trades inside… » : libellé sur une ligne, barre de largeur fixe, lecture à droite de la barre ── */
+html[data-ds="2"] .nm-relv .space-y-1\.5>div{display:grid;grid-template-columns:17rem minmax(0,240px) auto;justify-content:start;align-items:center;gap:4px 14px;font-size:var(--pi-t13)}
+html[data-ds="2"] .nm-relv .space-y-1\.5>div>span:first-child{width:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ds="2"] .nm-relv .space-y-1\.5>div>span:first-child .text-xs{font-size:var(--pi-t12);color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .nm-relv .space-y-1\.5>div>.flex-1{height:6px}
+html[data-ds="2"] .nm-relv .space-y-1\.5>div>span:last-child{width:auto!important;text-align:left;white-space:nowrap}
+@media (max-width:639px){
+  html[data-ds="2"] .nm-relv .space-y-1\.5>div{grid-template-columns:minmax(0,1fr) auto;padding:3px 0}
+  html[data-ds="2"] .nm-relv .space-y-1\.5>div>span:first-child{grid-column:1 / -1;white-space:normal}
+}
+
+/* ── 7. Onglets Fundamentals et Options & flow : petits textes et couleurs hors métier ── */
+/* graduations du graphique des objectifs d'analystes (0.65rem en ligne) et texte de la jauge d'options (SVG à 9) */
+html[data-ds="2"] #analyst-forecast span[style*="font-size:0.65rem"]{font-size:var(--pi-t11)!important}
+html[data-ds="2"] .dcard svg text[font-size="9"]{font-size:var(--pi-t11)}
+/* structure du capital : la dette n'est pas une perte, l'equity n'est pas un gain. Chiffres en encre, barres en série neutre
+   (dette sable, equity cyan) ; seule l'equity négative (barre pâle) reste rouge, comme le dit la légende */
+html[data-ds="2"] #capstruct .nums.text-bad,html[data-ds="2"] #capstruct .nums.text-good{color:rgb(var(--pi-ink))}
+html[data-ds="2"] #capstruct .w-2.bg-bad{background-color:rgb(var(--pi-series-3))}
+html[data-ds="2"] #capstruct .w-2.bg-good{background-color:rgb(var(--pi-series-2))}
+html[data-ds="2"] #capstruct .w-2.bg-bad[style*="opacity:.45"]{background-color:rgb(var(--pi-bad))}
+html[data-ds="2"] #capstruct span[style*="--pi-bad"]{color:rgb(var(--pi-series-3))!important}
+html[data-ds="2"] #capstruct span[style*="--pi-good"]{color:rgb(var(--pi-series-2))!important}
+/* surface de volatilité : la vol la plus chère et la moins chère sont des niveaux, pas une hausse ni une baisse */
+html[data-ds="2"] #vol-surface>p .text-bad,html[data-ds="2"] #vol-surface>p .text-good{color:rgb(var(--pi-ink))}
+/* PI Score : second chiffre de la fiche, à 28 px. Le prix reste le seul chiffre héros de la page. */
+html[data-ds="2"] [data-tab] .text-5xl.sm\:text-6xl{font-size:var(--pi-t28)}
+html[data-ds="2"] [data-tab] .text-5xl.sm\:text-6xl+.text-xl{font-size:var(--pi-t14);margin-bottom:2px}
+/* le prix, chiffre héros de la fiche. La classe de l'élément reste celle d'avant : le contrôle du noyau
+   (tests/test_noyau_sas.py) lit le prix par sa classe exacte. */
+html[data-ds="2"] [data-coh="name-prix"]{font-size:var(--pi-t40);font-weight:600;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}

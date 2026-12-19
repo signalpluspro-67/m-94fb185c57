@@ -1,0 +1,233 @@
+/* Design v2 (flag design2) : Screeners, Builder, Wizards, Lineup, Discover, Themes. Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte. */
+
+/* ===== /screeners (Overview) : le fait du jour en bloc dominant, cartes serrées, filtres en ds-chip ===== */
+html[data-ds="2"] .ds-multi{padding:2px 0 0}
+html[data-ds="2"] .ds-multi .ds-verdict{font-size:var(--pi-t28);line-height:1.2;margin:0 0 8px;max-width:none}
+html[data-ds="2"] .ds-multi .ds-verdict .nums{font-variant-numeric:tabular-nums}
+html[data-ds="2"] .ds-multi-tk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+html[data-ds="2"] .ds-multi-t{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 8px;border:1px solid rgb(var(--pi-border));border-radius:8px;background:rgb(var(--pi-card));font-size:var(--pi-t20);font-weight:700;line-height:1.2;color:rgb(var(--pi-ink));text-decoration:none}
+html[data-ds="2"] .ds-multi-t:hover{border-color:rgb(var(--pi-accent) / .6);color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .ds-multi-go{font-size:var(--pi-t14);font-weight:600;color:rgb(var(--pi-accent-ink));margin-left:6px}
+html[data-ds="2"] .ds-multi-go:hover{text-decoration:underline}
+/* filtres : un seul dessin (ds-chip), le JS de la page change les classes Tailwind, on lit la classe font-semibold comme « actif » */
+html[data-ds="2"] .ds-chips .ds-chip{cursor:pointer}
+html[data-ds="2"] .ds-chips .ds-chip span{opacity:1;color:rgb(var(--pi-ink-3));font-weight:400}
+html[data-ds="2"] .ds-chips .ds-chip.bg-accent\/10{background:rgb(var(--pi-accent) / .12);border-color:rgb(var(--pi-accent) / .45);color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .ds-chips .ds-chip.bg-accent\/10 span{color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .ds-chips .ds-chip:not(.font-semibold):hover{color:rgb(var(--pi-ink))}
+/* cartes : lignes de 32 px, description sur une ligne (le texte complet reste dans le title), score en encre */
+html[data-ds="2"] .ov-grid{gap:12px}
+html[data-ds="2"] .ov-card{padding:10px 12px 8px;border-radius:8px;box-shadow:none}
+html[data-ds="2"] .ov-card .ov-head{margin:-.25rem -.4rem;padding:.25rem .4rem}
+html[data-ds="2"] .ov-card .ov-head>span.flex{gap:8px}
+html[data-ds="2"] .ov-card .ov-head>span.flex>.ml-auto{font-size:var(--pi-t12);color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .ov-card .ov-head>span.block{margin-top:1px;font-size:var(--pi-t12);color:rgb(var(--pi-ink-3));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ds="2"] .ov-card .ov-cols{margin-top:6px;padding-bottom:2px}
+html[data-ds="2"] .ov-card .ov-cols,html[data-ds="2"] .ov-card .ov-cols span{font-size:var(--pi-t11);font-weight:500;color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .ov-card .ov-top,html[data-ds="2"] .ov-card .ov-mine{margin-top:2px}
+html[data-ds="2"] .ov-card .ov-row{min-height:32px}
+@media (min-width:1024px){html[data-ds="2"] .ov-card .ov-row{min-height:30px}html[data-ds="2"] .ov-card .ov-link{padding-top:1px;padding-bottom:1px}}
+html[data-ds="2"] .ov-card .ov-link{padding:2px .25rem}
+html[data-ds="2"] .ov-card .ov-link>span:first-child{gap:8px}
+html[data-ds="2"] .ov-card .ov-link span[class*="w-7"]{width:1.25rem;height:1.25rem}
+html[data-ds="2"] .ov-card .ov-follow button{width:24px;height:24px}
+html[data-ds="2"] .ov-card .ov-sc{min-width:3.9rem;gap:6px;align-items:center}
+html[data-ds="2"] .ov-card .ov-cols .ov-sc{justify-content:flex-end;padding-right:calc(24px + 6px)}
+html[data-ds="2"] .ov-card .conv .conv-n,html[data-ds="2"] .ov-card .conv.conv-hi .conv-n{color:rgb(var(--pi-ink));font-weight:700;min-width:1.5rem;text-align:right;font-variant-numeric:tabular-nums}
+html[data-ds="2"] .ov-bar{display:inline-block;width:24px;height:4px;border-radius:9px;background:rgb(var(--pi-hover));overflow:hidden;flex:none}
+html[data-ds="2"] .ov-bar>b{display:block;height:100%;border-radius:9px;background:rgb(var(--pi-ink) / .55)}
+html[data-ds="2"] .conv-hi .ov-bar>b{background:rgb(var(--pi-series-2))}
+html[data-ds="2"] .ov-card .ov-foot{padding-top:2px;font-size:var(--pi-t12);color:rgb(var(--pi-ink-3))}
+@media (max-width:639px){
+  html[data-ds="2"] .ds-multi .ds-verdict{font-size:var(--pi-t20)}
+  html[data-ds="2"] .ds-multi-t{font-size:var(--pi-t16);padding:6px 11px 6px 8px}
+  html[data-ds="2"] .ov-card .ov-head>span.block{white-space:normal}
+}
+
+/* ===== /builder ===== */
+html[data-ds="2"] .bld-lab{font-size:var(--pi-t11)!important;font-weight:500;letter-spacing:.04em;color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .bld-note{font-size:var(--pi-t12)!important;color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .bld-presets .ds-chip{font-size:var(--pi-t13)!important}
+html[data-ds="2"] .bld-presets .ds-chip.on{color:rgb(var(--pi-accent-ink))}
+/* le cadre ne crée plus une zone de défilement collante : le pied de page ne passe plus sous la table */
+html[data-ds="2"] .bld-card .table-scroll{max-height:none!important;position:static!important}
+@media (min-width:1280px){html[data-ds="2"] .bld-card{overflow:visible}html[data-ds="2"] .bld-card .table-scroll{overflow:visible!important}html[data-ds="2"] .bld-card .table-scroll thead th{top:4rem!important}}
+html[data-ds="2"] .bld-card table.ds-table thead th{font-weight:500;color:rgb(var(--pi-ink-3));text-transform:uppercase}
+html[data-ds="2"] .bld-card table.ds-table td{height:40px}
+html[data-ds="2"] .bld-card .watch-star button{border:0;background:transparent;padding:2px;box-shadow:none}
+html[data-ds="2"] .bld-card .watch-star svg{width:1rem;height:1rem}
+@media (max-width:639px){
+  html[data-ds="2"] .bld-card table.ds-table td{height:48px;padding-left:8px;padding-right:8px}
+  html[data-ds="2"] .bld-card table.ds-table th{padding-left:8px;padding-right:8px}
+  html[data-ds="2"] .bld-card td.sticky>div>div>div:last-child{display:none}
+  html[data-ds="2"] .bld-card .watch-star{opacity:1!important}
+  html[data-ds="2"] .bld-card .watch-star button{padding:0}
+}
+
+/* ===== /wizards : couleur = un métier. Violet = lien, pas un monogramme ni une donnée ===== */
+html[data-ds="2"] .wz-mono{background:rgb(var(--pi-band));color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .wz-mono>span{color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .wz-also{color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .wz-card .ds-pt,html[data-ds="2"] .wz-sum .ds-pt{background:rgb(var(--pi-band));border-color:transparent;color:rgb(var(--pi-ink-mute));font-weight:500}
+html[data-ds="2"] .wz-yr{color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .ds-chip.on .wz-yr{color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .wz-method{color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .wz-card .ds-table td{height:auto;padding:6px 10px}
+html[data-ds="2"] .wz-card .ds-table th{font-weight:500;color:rgb(var(--pi-ink-3))}
+@media (max-width:639px){
+  html[data-ds="2"] .wz-sum{flex-wrap:wrap;row-gap:4px}
+  html[data-ds="2"] .wz-sum h3{white-space:normal;overflow:visible;flex:1 1 auto}
+}
+
+/* ===== /lineup : notes de pied en ds-meta, état « setup » neutre ===== */
+html[data-ds="2"] .lu-setup>span:first-child{background:rgb(var(--pi-band));border-color:transparent;color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .lu-list .lu-row{padding-top:6px;padding-bottom:6px}
+html[data-ds="2"] .lu-hg{background:rgb(var(--pi-card));border-color:rgb(var(--pi-border));color:rgb(var(--pi-ink));font-weight:500}
+html[data-ds="2"] .lu-hg:hover{border-color:rgb(var(--pi-accent) / .6)}
+
+/* ===== /discover : huit blocs de même poids, donc en bandeaux sans cadre ===== */
+html[data-ds="2"] .disc-card{background:transparent;border:0;box-shadow:none;padding:0}
+html[data-ds="2"] .disc-card>.ds-sec{margin:0 0 4px;align-items:center}
+html[data-ds="2"] .disc-card>.ds-sec>h3{font-size:var(--pi-t16);font-weight:600}
+html[data-ds="2"] .disc-card>.ds-sec>a{color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .disc-card .divide-y>a{padding-left:12px;padding-right:12px}
+
+/* ===== contrastes : étoile d'épingle en encre douce pleine, texte des tuiles chaudes en encre ===== */
+html[data-ds="2"] .ov-card .ov-pin{color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .ov-card .ov-pin:hover,html[data-ds="2"] .ov-card .ov-pin.is-on{color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .th-tile[style] .text-ink-mute,html[data-ds="2"] .th-tile[style] .nums{color:rgb(var(--pi-ink))!important}
+html[data-ds="2"].dark .th-t1[style]{background-color:rgb(var(--pi-series-2) / .12)!important}
+html[data-ds="2"].dark .th-t2[style]{background-color:rgb(var(--pi-series-2) / .2)!important}
+html[data-ds="2"].dark .th-t3[style]{background-color:rgb(var(--pi-series-2) / .3)!important}
+html[data-ds="2"].dark .th-t4[style]{background-color:rgb(var(--pi-series-2) / .42)!important}
+
+
+/* ===== seconde vague : tableaux des screeners ===== */
+/* Squelette commun : tableau en ds-table, en-tête en bandeau, colonnes serrées près du nom, chiffres en encre.
+   Posé sur les gabarits screeners_*, screens, setups, stages, industries, ipos, buybacks, etc. */
+html[data-ds="2"] table.ds-table thead th{font-weight:500;color:rgb(var(--pi-ink-3));text-transform:uppercase;letter-spacing:.03em;padding-left:10px;padding-right:10px}
+html[data-ds="2"] table.ds-table thead th a{color:inherit;text-decoration:none}
+html[data-ds="2"] table.ds-table thead th a:hover{color:rgb(var(--pi-ink))}
+/* colonne triée : encre et flèche, pas de violet (le violet reste le lien) */
+html[data-ds="2"] table.ds-table thead th a.text-accent,html[data-ds="2"] table.ds-table thead th .text-accent{color:rgb(var(--pi-ink));font-weight:600}
+html[data-ds="2"] table.ds-table tbody td{font-variant-numeric:tabular-nums}
+html[data-ds="2"] table.ds-table tbody td.text-right,html[data-ds="2"] table.ds-table thead th.text-right{text-align:right}
+html[data-ds="2"] table.ds-table tbody td[class*="px-"]{padding-left:10px;padding-right:10px}
+html[data-ds="2"] table.ds-table tbody td[class*="py-"]{padding-top:0;padding-bottom:0}
+html[data-ds="2"] table.ds-table tbody td.whitespace-normal,html[data-ds="2"] table.ds-table tbody td.ds-wrap{white-space:normal}
+/* le cadre ne s'étire plus autour d'un tableau serré : plus de boîte vide à droite du dernier chiffre */
+html[data-ds="2"] div:has(> .table-scroll > table.ds-fit),html[data-ds="2"] div:has(> .table-stick > table.ds-fit){background:transparent;border-color:transparent;box-shadow:none}
+html[data-ds="2"] .table-scroll>table.ds-fit,html[data-ds="2"] .table-stick>table.ds-fit{width:auto;min-width:min(100%,38rem)}
+html[data-ds="2"] .table-scroll>table.ds-fit thead th:first-child,html[data-ds="2"] .table-stick>table.ds-fit thead th:first-child{border-top-left-radius:8px}
+html[data-ds="2"] .table-scroll>table.ds-fit thead th:last-child,html[data-ds="2"] .table-stick>table.ds-fit thead th:last-child{border-top-right-radius:8px}
+/* nom de société : court, il ne pousse plus les colonnes */
+html[data-ds="2"] .board-table .co-name{max-width:6.5rem;color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .board-table td svg[viewBox^="0 0 110"]{width:80px}
+html[data-ds="2"] .board-table.ds-table th,html[data-ds="2"] .board-table.ds-table td{padding-left:8px;padding-right:8px}
+html[data-ds="2"] .board-table td.sticky:last-child,html[data-ds="2"] .board-table th.sticky:last-child{position:static}
+/* étiquettes de signal (NEW, +1 screener, Vol record...) : un seul dessin, ds-pt */
+html[data-ds="2"] .board-table .nbadge,html[data-ds="2"] table.ds-table .nbadge{background:rgb(var(--pi-band))!important;border-color:transparent;color:rgb(var(--pi-ink-mute));font-weight:500;font-size:var(--pi-t11);padding:1px 6px;border-radius:4px}
+html[data-ds="2"] .ds-score{background:transparent!important;border-color:transparent!important;color:rgb(var(--pi-ink))!important;font-weight:700}
+html[data-ds="2"] .ds-newpt{background:rgb(var(--pi-band))!important;color:rgb(var(--pi-ink-mute))!important;font-weight:500;border-radius:4px}
+/* score : encre grasse, barre en encre (plus de chiffre cyan, plus de vert pour une note) */
+html[data-ds="2"] .board-table .conv .conv-n,html[data-ds="2"] .board-table .conv.conv-hi .conv-n{color:rgb(var(--pi-ink));font-weight:700;min-width:1.5rem;text-align:right}
+html[data-ds="2"] .board-table .conv-bar{background:rgb(var(--pi-hover));width:1.25rem}
+@media (min-width:640px){html[data-ds="2"] .board-table.ds-table thead th{white-space:normal;line-height:1.2;vertical-align:bottom;max-width:7rem}html[data-ds="2"] .board-table.ds-table thead th a{white-space:normal}}
+html[data-ds="2"] .board-table .conv-bar>span,html[data-ds="2"] .board-table .conv.conv-hi .conv-bar>span{background:rgb(var(--pi-ink) / .55)}
+html[data-ds="2"] .board-table td[data-label="RS"] span,html[data-ds="2"] .board-table td[data-label="RS"] .text-good,html[data-ds="2"] .board-table td[data-label="RS"] .text-bad{color:rgb(var(--pi-ink))!important}
+html[data-ds="2"] .board-table td[data-label="RS"] span{font-weight:500}
+@media (min-width:640px){
+  html[data-ds="2"] .board-table td.sticky{background:rgb(var(--pi-card))}
+  html[data-ds="2"] .board-table th.sticky{background:rgb(var(--pi-band))}
+  html[data-ds="2"] .board-table tbody tr:hover td.sticky{background:rgb(var(--pi-hover))}
+}
+/* un tableau serré garde son propre fond de carte et son filet, le cadre autour est transparent */
+html[data-ds="2"] table.ds-table.ds-fit:not(.board-cards){background:rgb(var(--pi-card));box-shadow:0 0 0 1px rgb(var(--pi-border));border-radius:8px}
+@media (min-width:640px){html[data-ds="2"] table.ds-table.ds-fit.board-cards{background:rgb(var(--pi-card));box-shadow:0 0 0 1px rgb(var(--pi-border));border-radius:8px}}
+@media (max-width:639px){html[data-ds="2"] .board-table td.sticky{background:transparent}}
+/* barre d'outils : plus de cadre autour des puces, un seul dessin (ds-chip) */
+html[data-ds="2"] .scr-tools,html[data-ds="2"].dark .scr-tools{background:transparent!important;border:0!important;box-shadow:none!important;padding:0}
+html[data-ds="2"] .scr-tools .ds-chip,html[data-ds="2"] .lens-row .ds-chip{cursor:pointer;font-size:var(--pi-t13);font-weight:400;list-style:none}
+html[data-ds="2"] .scr-tools summary.ds-chip::-webkit-details-marker{display:none}
+html[data-ds="2"] .scr-tools .ds-chip.on,html[data-ds="2"] .lens-row .ds-chip.on{font-weight:600}
+html[data-ds="2"] .scr-tools .ds-chip:not(.on):hover{color:rgb(var(--pi-ink));border-color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .scr-tools .ds-chip img{width:16px;height:16px}
+html[data-ds="2"] .ds-seg{display:inline-flex;gap:6px;border:0!important;border-radius:0!important;overflow:visible!important}
+html[data-ds="2"] .ds-seg .ds-chip{background:rgb(var(--pi-card));color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .ds-seg .ds-chip.on{background:rgb(var(--pi-accent) / .12);color:rgb(var(--pi-accent-ink))}
+/* fenêtres ouvertes par la barre d'outils : en couleur de carte, lisibles en sombre */
+html[data-ds="2"] .scr-tools details>div,html[data-ds="2"] .scr-tools details>form{background:rgb(var(--pi-card))}
+/* bandeau d'avertissement (retard de données) : ton « watch », pas rouge */
+html[data-ds="2"] .ds-notice{background:rgb(var(--pi-warn) / .1);border:1px solid rgb(var(--pi-warn) / .35);color:rgb(var(--pi-ink));border-radius:8px}
+html[data-ds="2"] .ds-notice .text-bad{color:rgb(var(--pi-ink));font-weight:600}
+/* « Avoid / fade » : une étiquette de réserve, pas une perte */
+html[data-ds="2"] .ds-fade{background:rgb(var(--pi-band))!important;color:rgb(var(--pi-ink-mute))!important;font-weight:500;border-radius:4px}
+
+/* ---- téléphone : la fiche de ligne garde le nom ET le chiffre clé (la conviction) sur la même ligne ---- */
+@media (max-width:639px){
+  html[data-ds="2"] .board-cards.ds-table tbody td{height:auto;font-size:.8rem;white-space:normal}
+  html[data-ds="2"] .board-cards td[data-label]:not([data-label=""])::before{font-size:var(--pi-t12);color:rgb(var(--pi-ink-3))}
+  html[data-ds="2"] .board-cards tbody tr{padding:.55rem .75rem .6rem;gap:.15rem .7rem}
+  /* ligne 1 : nom (2 colonnes) puis la conviction à droite, en grand, sans libellé ni barre */
+  html[data-ds="2"] .board-cards td[data-label="Conviction"]{grid-column:3;grid-row:1;order:-2;justify-content:flex-end;font-size:var(--pi-t20)}
+  html[data-ds="2"] .board-cards td[data-label="Conviction"]::before{display:none}
+  html[data-ds="2"] .board-cards td[data-label="Conviction"] .conv-n{font-size:var(--pi-t20);line-height:1}
+  html[data-ds="2"] .board-cards td[data-label="Conviction"] .conv-bar{display:none}
+  html[data-ds="2"] .board-cards td:first-child{grid-column:1 / 3;grid-row:1}
+  /* ligne 2 : prix, jour, puis le graphique 6M (il quitte le haut de la fiche) */
+  html[data-ds="2"] .board-cards td:last-child{grid-column:3;grid-row:auto;order:-1;justify-content:flex-end}
+  html[data-ds="2"] .board-cards .co-name{display:none}
+}
+@media (min-width:640px){
+  /* nom + étiquettes : la cellule plafonne à 17 rem, les étiquettes passent à la ligne au lieu d'élargir la colonne */
+  html[data-ds="2"] .board-table.ds-table td:first-child>div{flex-wrap:wrap;white-space:normal;max-width:17rem;row-gap:2px}
+}
+@media (max-width:639px){
+  /* tableau défilant (non fiche) : le nom se serre (ticker + étiquettes à la ligne), le 6M ne colle plus à droite, le premier chiffre reste à côté du nom */
+  html[data-ds="2"] table.ds-table:not(.board-cards) td.sticky:first-child>div{flex-wrap:nowrap;white-space:nowrap;max-width:8.5rem;gap:6px}
+  html[data-ds="2"] table.ds-table:not(.board-cards) td.sticky:first-child .nbadge{display:none}
+  html[data-ds="2"] table.ds-table:not(.board-cards) td.sticky:first-child button{border:0;background:transparent;padding:2px;box-shadow:none;min-height:0;min-width:0}
+  html[data-ds="2"] table.ds-table:not(.board-cards) td.sticky:first-child .co-name{display:none}
+  html[data-ds="2"] table.ds-table:not(.board-cards) td.sticky:first-child{min-width:6rem}
+  html[data-ds="2"] table.ds-table:not(.board-cards) td.sticky:last-child,html[data-ds="2"] table.ds-table:not(.board-cards) th.sticky:last-child{position:static}
+  html[data-ds="2"] table.ds-table:not(.board-cards) td.sticky:first-child,html[data-ds="2"] table.ds-table:not(.board-cards) th.sticky:first-child{background:rgb(var(--pi-card))}
+  html[data-ds="2"] table.ds-table:not(.board-cards) th.sticky:first-child{background:rgb(var(--pi-band))}
+  html[data-ds="2"] table.ds-table:not(.board-cards) td,html[data-ds="2"] table.ds-table:not(.board-cards) th{padding-left:8px;padding-right:8px}
+}
+@media (max-width:639px){
+  /* fiche de ligne : aucune cellule ne garde un fond de carte blanc, la fiche reste d'un seul ton */
+  html[data-ds="2"] .board-cards td.sticky,html[data-ds="2"] .board-cards td.bg-white{background:transparent}
+  /* Performance : le score (chiffre clé) monte à droite du nom */
+  html[data-ds="2"] .board-cards td[data-label="Score"]{grid-column:3;grid-row:1;order:-3;justify-content:flex-end;font-size:var(--pi-t20);font-weight:700;background:transparent!important;color:rgb(var(--pi-ink))!important}
+  html[data-ds="2"] .board-cards td[data-label="Score"]::before{display:none}
+}
+/* une couleur, un métier : un point « dans la liste » = cyan de série, une alerte d'état = ton watch, « new » = étiquette neutre */
+html[data-ds="2"] .ds-dot.on{background:rgb(var(--pi-series-2))!important;opacity:1!important}
+html[data-ds="2"] .ds-risk{background:rgb(var(--pi-warn) / .12)!important;border-color:transparent!important;color:rgb(var(--pi-ink))!important;font-weight:600}
+html[data-ds="2"] .ds-ok{background:rgb(var(--pi-band))!important;color:rgb(var(--pi-ink))!important}
+@media (max-width:639px){
+  html[data-ds="2"] .ds-m-hide{display:none}
+  /* tableaux défilants sans colonne collée : la première colonne passe à la ligne pour que le chiffre clé reste à côté du nom */
+  html[data-ds="2"] .overflow-x-auto>table.ds-table td:first-child{white-space:normal;max-width:10rem;min-width:7rem}
+  html[data-ds="2"] .overflow-x-auto>table.ds-table th:first-child{white-space:normal;max-width:10rem}
+}
+/* tableau serré vide : le message d'absence prend toute la largeur */
+html[data-ds="2"] table.ds-table.ds-fit:has(td[colspan]){width:100%}
+html[data-ds="2"] .ds-chip.bg-accent{background:rgb(var(--pi-accent) / .12)}
+html[data-ds="2"] #pb-filters .ds-chip{cursor:pointer}
+/* graphique des mois : douze colonnes se partagent 390 px, elles ont le droit de rétrécir sous leur texte */
+html[data-ds="2"] .ds-bar-col{min-width:0}
+@media (max-width:639px){html[data-ds="2"] .ds-bar-col{letter-spacing:-.02em}}
+html[data-ds="2"] .ds-bar-col.text-accent{color:rgb(var(--pi-ink))}
+/* figures de graphique : l'entête n'est plus une bande de couleur pleine (blanc sur cyan = 3,7), un point porte la famille */
+html[data-ds="2"] .ds-ph{background:rgb(var(--pi-band));color:rgb(var(--pi-ink))}
+html[data-ds="2"] .ds-ph .rounded-full{background:rgb(var(--pi-card))}
+html[data-ds="2"] .ds-kdot{display:inline-block;width:8px;height:8px;border-radius:9px;margin-right:7px;vertical-align:middle}
+/* étiquettes de signal (noms de boards, etc.) : ds-pt neutre, le violet reste au survol (c'est un lien) */
+html[data-ds="2"] .ds-sigpt{background:rgb(var(--pi-band))!important;border-color:transparent!important;color:rgb(var(--pi-ink-mute))!important;font-weight:500;border-radius:4px;font-size:var(--pi-t12);text-decoration:none}
+html[data-ds="2"] a.ds-sigpt:hover{color:rgb(var(--pi-accent-ink))!important;text-decoration:underline}
+/* barres de classement : encre à demi, plus de noir plein */
+html[data-ds="2"] .bg-sepia-bg>.bg-ink{background:rgb(var(--pi-ink) / .55)}
+/* sombre : le pourcentage posé sur les segments clairs (stage 2, stage 3) passe en encre du fond */
+html[data-ds="2"].dark .uxp2-seg.bg-good,html[data-ds="2"].dark .uxp2-seg.bg-warn,html[data-ds="2"].dark .uxp2-seg.bg-bad{color:rgb(var(--pi-bg))}

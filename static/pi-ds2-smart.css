@@ -1,0 +1,129 @@
+/* Design v2 (flag design2) : Smart money, Prediction markets, Learn. Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte.
+   Portée : chaque gabarit du groupe s'ouvre sur <div class="sm sm-<page>"> (les pages Prediction markets portent aussi sm-pm). */
+
+/* ===== Commun au groupe ===== */
+/* l'icône « i » : 11 px au bureau, 12 px sur téléphone et tablette */
+html[data-ds="2"] .sm .pi-info{font-size:var(--pi-t11)}
+@media (max-width:1023.98px){html[data-ds="2"] .sm .pi-info{font-size:var(--pi-t12)}}
+/* section (ui.group) : un bandeau, plus de filet ni de grand vide au-dessus */
+html[data-ds="2"] .sm section.js-group{margin-top:22px;padding-top:0;border-top:0}
+html[data-ds="2"] .sm section.js-group>div:first-child{background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px}
+html[data-ds="2"] .sm section.js-group h2{font-size:var(--pi-t16);margin:0}
+html[data-ds="2"] .sm section.js-group>.mt-4{margin-top:10px}
+/* carte aplatie : le titre devient un bandeau, la liste garde son cadre propre */
+html[data-ds="2"] .sm .ds-flat{background:transparent;border:0;box-shadow:none;padding:0}
+html[data-ds="2"] .sm .ds-sec h2,html[data-ds="2"] .sm h2.ds-h2sec{font-size:var(--pi-t16);font-weight:600;text-transform:none;letter-spacing:0;margin:0;font-family:var(--pi-font-sans)}
+html[data-ds="2"] .sm h2.ds-h2sec{background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin:0 0 10px}
+html[data-ds="2"] .sm .ds-flat .ds-sec{margin:0 0 10px}
+html[data-ds="2"] .sm .ds-flat>.ds-sec+p{margin-bottom:10px;padding:0 12px}
+html[data-ds="2"] .sm .ds-flat.ds-flat>p{padding:0 12px}
+html[data-ds="2"] .sm .ds-flat.ds-flat .overflow-x-auto{border:1px solid rgb(var(--pi-border));border-radius:8px;background:rgb(var(--pi-card));padding:0 10px}
+/* en-tête de carte à liste : bandeau */
+html[data-ds="2"] .sm .ds-cardhead{background:rgb(var(--pi-band));border-bottom:0;border-radius:7px 7px 0 0}
+html[data-ds="2"] .sm .ds-cardhead h2{font-size:var(--pi-t16)}
+html[data-ds="2"] .sm .ds-cardhead p{color:rgb(var(--pi-ink-3));font-size:var(--pi-t12)}
+html[data-ds="2"] .sm .ds-meta{font-size:var(--pi-t12);color:rgb(var(--pi-ink-3))}
+
+/* ===== /whales ===== */
+/* le chiffre à côté du nom ne se coupe plus : la ligne « fonds · montant » passe à la ligne */
+@media (max-width:639.98px){
+  html[data-ds="2"] .sm-whales section .truncate{white-space:normal;overflow:visible;text-overflow:clip}
+  html[data-ds="2"] .sm-whales #g-fresh .flex-wrap{flex-wrap:nowrap;align-items:flex-start}
+  html[data-ds="2"] .sm-whales section .text-xs.nums{white-space:nowrap}
+  html[data-ds="2"] .sm-whales #g-fresh .px-4{padding-left:10px;padding-right:10px}
+  html[data-ds="2"] .sm-whales .anchor-rail{overflow-x:auto}
+}
+/* une note de force relative n'est ni un gain ni une perte : encre, pas vert ni rouge */
+html[data-ds="2"] .sm-whales span.shrink-0>span.nums.font-semibold{color:rgb(var(--pi-ink-mute));font-weight:500}
+/* rail d'ancres : filtres en pastille */
+html[data-ds="2"] .sm-whales .anchor-rail a{font-size:var(--pi-t13)}
+
+/* ===== /insiders ===== */
+@media (max-width:639.98px){
+  /* grappes : nom, insiders, valeur et écart tiennent côte à côte */
+  html[data-ds="2"] .sm-insiders .ds-clu .co-name,
+  html[data-ds="2"] .sm-insiders .ds-clu .nbadge,
+  html[data-ds="2"] .sm-insiders .ds-clu .watch-star{display:none}
+  html[data-ds="2"] .sm-insiders .ds-clu th:last-child,html[data-ds="2"] .sm-insiders .ds-clu td:last-child{display:none}
+  html[data-ds="2"] .sm-insiders .ds-clu td,html[data-ds="2"] .sm-insiders .ds-clu th{padding-left:6px;padding-right:6px}
+  /* tables acheteur, vendeur, historique : une ligne = une carte, le suivi du dossier sur toute la largeur */
+  html[data-ds="2"] .sm-insiders .ds-rec,html[data-ds="2"] .sm-insiders .ds-rec tbody{display:block;width:100%}
+  html[data-ds="2"] .sm-insiders .ds-rec thead{display:none}
+  html[data-ds="2"] .sm-insiders .ds-rec tr{height:auto;min-height:0;display:grid;grid-template-columns:minmax(4.5rem,auto) 1fr auto;column-gap:10px;row-gap:2px;padding:9px 0}
+  html[data-ds="2"] .sm-insiders .ds-rec tr.hidden{display:none}
+  html[data-ds="2"] .sm-insiders .ds-rec td{display:block;padding:0;height:auto;min-height:0}
+  html[data-ds="2"] .sm-insiders .ds-rec td:last-child:not(:nth-child(3)){grid-column:1/-1}
+  html[data-ds="2"] .sm-insiders .ds-rec td:nth-child(3){text-align:right}
+  html[data-ds="2"] .sm-insiders .ds-rec td:nth-child(2){min-width:0}
+  html[data-ds="2"] .sm-insiders .ds-rec .overflow-x-auto{overflow:visible}
+}
+
+/* ===== /congress ===== */
+/* carte des secteurs : tuile teintée par jeton, vert net acheteur, rouge net vendeur, intensité = taille du net */
+html[data-ds="2"] .sm-congress .sm-map{position:relative;width:100%;aspect-ratio:16/7;border-radius:8px;overflow:hidden}
+html[data-ds="2"] .sm-congress .sm-tile{position:absolute;display:flex;flex-direction:column;justify-content:space-between;padding:.5rem .6rem;overflow:hidden;text-decoration:none;color:rgb(var(--pi-ink));outline:1px solid rgb(var(--pi-card) / .6)}
+html[data-ds="2"] .sm-congress .sm-tile.up{background:rgb(var(--pi-good) / var(--a))}
+html[data-ds="2"] .sm-congress .sm-tile.dn{background:rgb(var(--pi-bad) / var(--a))}
+html[data-ds="2"] .sm-congress .sm-tile:hover{outline-color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .sm-congress .sm-tile-n{font-size:var(--pi-t13);font-weight:600;line-height:1.2}
+html[data-ds="2"] .sm-congress .sm-tile-v{font-size:var(--pi-t16);font-weight:600}
+html[data-ds="2"] .sm-congress .sm-tile-m{font-size:var(--pi-t11);color:rgb(var(--pi-ink))}
+html[data-ds="2"] .sm-congress .sm-tile-s{padding:.3rem .4rem}
+html[data-ds="2"] .sm-congress .sm-tile-s .sm-tile-n{font-size:var(--pi-t12)}
+html[data-ds="2"] .sm-congress .sm-tile-s .sm-tile-v{font-size:var(--pi-t12)}
+/* téléphone : la carte cède la place à une liste en barres, rien n'est coupé */
+html[data-ds="2"] .sm-congress .sm-maplist{display:none}
+@media (max-width:639.98px){
+  html[data-ds="2"] .sm-congress .sm-map-wrap{display:none}
+  html[data-ds="2"] .sm-congress .sm-maplist{display:block;padding-top:10px}
+}
+html[data-ds="2"] .sm-congress .sm-mrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:7px 0;border-bottom:1px solid rgb(var(--pi-grid));text-decoration:none;color:rgb(var(--pi-ink))}
+html[data-ds="2"] .sm-congress .sm-mrow:last-child{border-bottom:0}
+html[data-ds="2"] .sm-congress .sm-mrow-n{font-size:var(--pi-t14);font-weight:600;min-width:0}
+html[data-ds="2"] .sm-congress .sm-mrow-n .ds-meta{display:block;font-weight:400}
+html[data-ds="2"] .sm-congress .sm-mrow-v{font-size:var(--pi-t14);font-weight:600;text-align:right;align-self:start}
+html[data-ds="2"] .sm-congress .sm-mrow-v.up{color:rgb(var(--pi-good))}
+html[data-ds="2"] .sm-congress .sm-mrow-v.dn{color:rgb(var(--pi-bad))}
+html[data-ds="2"] .sm-congress .sm-mrow-b{grid-column:1/-1}
+html[data-ds="2"] .sm-congress .sm-mrow-b>i.up{background:rgb(var(--pi-good) / .7)}
+html[data-ds="2"] .sm-congress .sm-mrow-b>i.dn{background:rgb(var(--pi-bad) / .7)}
+
+/* ===== /contracts ===== */
+html[data-ds="2"] .sm-contracts .ct-more{display:block;width:100%;margin-top:8px;padding:8px;font-size:var(--pi-t13);font-weight:600;color:rgb(var(--pi-accent-ink));border:1px solid rgb(var(--pi-border));border-radius:8px;background:rgb(var(--pi-card))}
+html[data-ds="2"] .sm-contracts p.text-xs{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--pi-t13)}
+
+/* ===== /supply-chain ===== */
+/* la pastille « Ran, supplier lagged » dit un état, pas un gain : neutre */
+html[data-ds="2"] .sm-supply .sc-tag{background:rgb(var(--pi-band));color:rgb(var(--pi-ink-mute))}
+@media (max-width:639.98px){
+  /* téléphone : la colonne « Tonight » sort pour que les variations entrent à l'écran */
+  html[data-ds="2"] .sm-supply .sc-last{display:none}
+}
+
+/* sombre : les cases teintées par la chaleur gardent un texte à 4,5 de contraste (voile de la couleur de carte) */
+html[data-ds="2"].dark .sm-supply td[style*="background"]{background-image:linear-gradient(rgb(var(--pi-card) / .4),rgb(var(--pi-card) / .4))!important}
+
+/* ===== Prediction markets ===== */
+html[data-ds="2"] .sm-pm .pk-pill small{font-size:var(--pi-t11);opacity:1}
+html[data-ds="2"] .sm-pm .odds-group>h2{background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin:22px 0 8px;font-size:var(--pi-t16)}
+
+/* ===== Learn ===== */
+html[data-ds="2"] .sm-academy .uxp-acad-card{border:0;border-bottom:1px solid rgb(var(--pi-grid));border-radius:0;padding:9px 4px;background:transparent;box-shadow:none;transform:none}
+html[data-ds="2"] .sm-academy .uxp-acad-card:hover{background:rgb(var(--pi-hover) / .55)}
+html[data-ds="2"] .sm-academy .uxp-acad-card>span:first-child{display:none}
+html[data-ds="2"] .sm-academy .uxp-acad-card>span.block{margin-top:0;font-size:var(--pi-t14);font-weight:500}
+html[data-ds="2"] .sm-academy #uxp-acad-grid{column-gap:24px;row-gap:0}
+html[data-ds="2"] .sm-academy #uxp-acad-grid.sm-flat .uxp-acad-card>span:first-child{display:inline-flex}
+html[data-ds="2"] .sm-academy .sm-acad-h{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin:18px 0 2px}
+html[data-ds="2"] .sm-academy .sm-acad-h:first-child{margin-top:0}
+html[data-ds="2"] .sm-academy .sm-acad-t{display:inline-flex;align-items:center;gap:6px;font-size:var(--pi-t16);font-weight:600}
+html[data-ds="2"] .sm-glossary .min-w-0>div.uppercase{display:none}
+html[data-ds="2"] .sm-pm a.rounded-full.border,html[data-ds="2"] .sm-pm button.odds-cat{font-size:var(--pi-t13);padding:4px 10px}
+html[data-ds="2"] .sm-pm h2.font-serif{font-size:var(--pi-t16)}
+html[data-ds="2"] .sm-glossary #gl-chips>button{font-size:var(--pi-t13);padding:4px 10px}
+html[data-ds="2"] .sm-learn p{max-width:66ch;line-height:1.55}
+html[data-ds="2"] .sm-tools .tool-grp>h2{font-size:var(--pi-t12)}
+/* livres fonds par fonds : le résumé passe à la ligne au lieu de déborder à 390 px */
+html[data-ds="2"] .sm-whales details>summary{flex-wrap:wrap}
+html[data-ds="2"] .sm-whales details>summary>span.flex{flex-wrap:wrap;min-width:0}

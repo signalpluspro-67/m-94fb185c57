@@ -1,0 +1,109 @@
+/* Design v2 (flag design2) : Options & flow. Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte. */
+
+/* ===== Calls et puts : la paire neutre cyan et sable, jamais vert et rouge (un call n'est pas un gain) =====
+   .ds-call / .ds-put / .ds-callbg / .ds-putbg : classes posées sur les éléments, valables partout.
+   .ds-cpair : bloc où TOUT vert et rouge de classe ou de style en ligne est un call ou un put, un régime ou un état de flux. */
+html[data-ds="2"] .ds-cpair{min-width:0}
+html[data-ds="2"] .ds-call{color:rgb(var(--pi-series-2))}
+html[data-ds="2"] .ds-put{color:rgb(var(--pi-series-3))}
+html[data-ds="2"] .ds-callbg{background-color:rgb(var(--pi-series-2))}
+html[data-ds="2"] .ds-putbg{background-color:rgb(var(--pi-series-3))}
+html[data-ds="2"] .ds-cpair .text-good,html[data-ds="2"] .ds-cpair .text-bad{color:rgb(var(--pi-ink))!important}
+html[data-ds="2"] .ds-cpair [style*="color:rgb(var(--pi-good))"],html[data-ds="2"] .ds-cpair [style*="color:rgb(var(--pi-bad))"]{color:rgb(var(--pi-ink))!important}
+html[data-ds="2"] .ds-cpair .ds-call[style],html[data-ds="2"] .ds-cpair .ds-call{color:rgb(var(--pi-series-2))!important}
+html[data-ds="2"] .ds-cpair .ds-put[style],html[data-ds="2"] .ds-cpair .ds-put{color:rgb(var(--pi-series-3))!important}
+html[data-ds="2"] .ds-cpair .bg-good\/10,html[data-ds="2"] .ds-cpair .bg-good\/5{background-color:rgb(var(--pi-series-2) / .16)}
+html[data-ds="2"] .ds-cpair .bg-bad\/10,html[data-ds="2"] .ds-cpair .bg-bad\/5{background-color:rgb(var(--pi-series-3) / .22)}
+html[data-ds="2"] .ds-cpair .bg-good\/70,html[data-ds="2"] .ds-cpair .bg-good{background-color:rgb(var(--pi-series-2))}
+html[data-ds="2"] .ds-cpair .bg-bad\/70,html[data-ds="2"] .ds-cpair .bg-bad{background-color:rgb(var(--pi-series-3))}
+html[data-ds="2"] .ds-cpair .bg-good\/70{opacity:.85}
+html[data-ds="2"] .ds-cpair .bg-bad\/70{opacity:.85}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-good))"]{background:rgb(var(--pi-series-2))!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-bad))"]{background:rgb(var(--pi-series-3))!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-good) / .6)"]{background:rgb(var(--pi-series-2) / .6)!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-bad) / .6)"]{background:rgb(var(--pi-series-3) / .6)!important}
+/* grille de chaleur du dealer map : teinte du signe de gamma, mêmes paliers d'opacité */
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-good) / 0.12)"]{background:rgb(var(--pi-series-2) / .12)!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-good) / 0.24)"]{background:rgb(var(--pi-series-2) / .24)!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-good) / 0.4)"]{background:rgb(var(--pi-series-2) / .4)!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-good) / 0.6)"]{background:rgb(var(--pi-series-2) / .6)!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-bad) / 0.12)"]{background:rgb(var(--pi-series-3) / .16)!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-bad) / 0.24)"]{background:rgb(var(--pi-series-3) / .3)!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-bad) / 0.4)"]{background:rgb(var(--pi-series-3) / .5)!important}
+html[data-ds="2"] .ds-cpair [style*="background:rgb(var(--pi-bad) / 0.6)"]{background:rgb(var(--pi-series-3) / .75)!important}
+/* régime (stabilizing / amplifying) : un point cyan ou sable devant le mot, le mot reste en encre */
+html[data-ds="2"] .ds-regime::before{content:"";display:inline-block;width:8px;height:8px;border-radius:9px;margin-right:6px;background:rgb(var(--pi-series-2))}
+html[data-ds="2"] .ds-regime.text-bad::before{background:rgb(var(--pi-series-3))}
+
+/* ===== filtres et onglets : un seul dessin, ds-chip (actif = classe bg-accent, bg-ink ou font-semibold posée par le gabarit ou son JS) ===== */
+html[data-ds="2"] .ds-chips .ds-chip{cursor:pointer;text-decoration:none}
+html[data-ds="2"] .ds-chips .ds-chip span:not(.ds-chip){opacity:1;color:rgb(var(--pi-ink-3));font-weight:400}
+html[data-ds="2"] .ds-chips .ds-chip.bg-accent\/10,html[data-ds="2"] .ds-chips .ds-chip.bg-accent,html[data-ds="2"] .ds-chips .ds-chip.bg-ink{background:rgb(var(--pi-accent) / .12);border-color:rgb(var(--pi-accent) / .45);color:rgb(var(--pi-accent-ink));font-weight:600}
+html[data-ds="2"] .ds-chips .ds-chip:is(.bg-accent,.bg-ink,.bg-accent\/10) span:not(.ds-chip){color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .ds-chips .ds-chip:not(.bg-accent\/10):not(.bg-accent):not(.bg-ink):hover{color:rgb(var(--pi-ink))}
+/* bouton de bascule en deux parties (Options | Dark pool) : deux chips côte à côte, sans cadre commun */
+html[data-ds="2"] .ds-seg{border:0;border-radius:0;overflow:visible;gap:6px}
+/* étiquette de signal : ds-pt neutre ; « l'argent penche vers les calls » = filet cyan à gauche */
+html[data-ds="2"] .ds-pt.cp-call{background:rgb(var(--pi-band));color:rgb(var(--pi-ink-mute));box-shadow:inset 3px 0 0 rgb(var(--pi-series-2));padding-left:8px}
+html[data-ds="2"] .ds-pt.bg-bad\/10,html[data-ds="2"] .ds-pt.bg-sepia-hover{background:rgb(var(--pi-band));color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .ds-pt{font-weight:500;text-transform:none;letter-spacing:0}
+/* « Show all (N) » du plafond de lignes : lien en violet de texte */
+html[data-ds="2"] .pi-showmore{color:rgb(var(--pi-accent-ink));font-size:var(--pi-t12)}
+html[data-ds="2"] span.mx-1.text-sepia-border{color:rgb(var(--pi-ink-3))}
+
+/* ===== /darkpool : la flèche et la couleur se contredisaient (▲ en rouge, ▼ en vert) ; tendance en encre neutre ===== */
+html[data-ds="2"] .ds-fitcard{width:fit-content;max-width:100%}
+html[data-ds="2"] td.ds-trend{color:rgb(var(--pi-ink))!important}
+
+/* ===== note de pied repliée (/options-spreads) ===== */
+html[data-ds="2"] details.ds-note{margin-top:12px;max-width:48rem}
+html[data-ds="2"] details.ds-note>summary{cursor:pointer;font-size:var(--pi-t13);color:rgb(var(--pi-ink-mute));list-style:none}
+html[data-ds="2"] details.ds-note>summary::before{content:"+ ";color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] details.ds-note[open]>summary::before{content:"- "}
+html[data-ds="2"] details.ds-note>p{margin-top:6px}
+
+/* ===== /flow : carte des secteurs sur le thème (teinte cyan ou sable posée par le gabarit, texte en encre) ===== */
+html[data-ds="2"] .ds-flowmap [data-map] a span{font-size:var(--pi-t12)!important;opacity:1!important}
+html[data-ds="2"] .ds-flowmap [data-map]{background:rgb(var(--pi-band))}
+
+/* ===== /spx : graphique de strikes lisible (texte SVG à 12 px et plus, défilement horizontal du graphique seul) ===== */
+html[data-ds="2"] .ds-spxsvg text{font-size:var(--pi-t13)}
+html[data-ds="2"] .ds-optscroll{overflow-x:auto}
+html[data-ds="2"] .gamma-curve svg text{font-size:var(--pi-t14)}
+html[data-ds="2"] i.ds-key{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle;background:currentColor}
+@media (max-width:639px){
+  html[data-ds="2"] .ds-spxsvg{min-width:640px}
+  /* graphiques SVG dessinés à largeur fixe : texte à 12 px et plus, le graphique défile dans sa boîte au lieu de rétrécir */
+  html[data-ds="2"] #options-tide svg{min-width:700px}
+  html[data-ds="2"] .gamma-curve svg{min-width:480px}
+  html[data-ds="2"] #market-gamma svg{min-width:640px}
+  html[data-ds="2"] #options-tide svg text,html[data-ds="2"] #market-gamma svg text{font-size:var(--pi-t13)}
+  html[data-ds="2"] #options-tide div:has(>svg),html[data-ds="2"] .gamma-curve div:has(>svg),html[data-ds="2"] #market-gamma div:has(>svg){overflow-x:auto}
+}
+/* sombre : les cases cyan les plus pleines de la grille de chaleur gardent un texte lisible (contraste 4,5) */
+html[data-ds="2"].dark [style*="background:rgb(var(--pi-series-2) / 0.68)"],html[data-ds="2"].dark [style*="background:rgb(var(--pi-series-2) / 0.6)"]{background-color:rgb(var(--pi-series-2) / .5)!important}
+
+/* ===== téléphone 390 px ===== */
+@media (max-width:639px){
+  /* /options-spreads : une carte = nom et prix, puis 8 champs sur 3 lignes (OI, volume échangé et ratio sont dans le tableau du bureau) */
+  html[data-ds="2"] table.ds-oc td[data-label="OI"],
+  html[data-ds="2"] table.ds-oc td[data-label="Traded"],
+  html[data-ds="2"] table.ds-oc td[data-label="Gain / loss"]{display:none!important}
+  /* /options-screener : 60 cartes ; on garde l'échéance, le strike, le rendement, le prix de l'option et le point mort */
+  html[data-ds="2"] table.ds-oc td[data-label="Last"],
+  html[data-ds="2"] table.ds-oc td[data-label="Δ"],
+  html[data-ds="2"] table.ds-oc td[data-label="IV"],
+  html[data-ds="2"] table.ds-oc td[data-label="Vol"],
+  html[data-ds="2"] table.ds-oc td[data-label="6M"]{display:none!important}
+  html[data-ds="2"] table.ds-oc>tbody>tr:not(.hidden):not([hidden]){padding:.5rem .75rem;gap:.3rem .75rem}
+  html[data-ds="2"] table.ds-oc td{height:auto;padding:0;white-space:normal}
+  /* /spx : tableau « By expiration » sans les volumes, pour que max pain reste à l'écran */
+  html[data-ds="2"] table.ds-spx-exp th:nth-child(2),html[data-ds="2"] table.ds-spx-exp th:nth-child(3),
+  html[data-ds="2"] table.ds-spx-exp td:nth-child(2),html[data-ds="2"] table.ds-spx-exp td:nth-child(3){display:none}
+  html[data-ds="2"] table.ds-spx-exp td span.opacity-70{display:none}
+  /* /options/TSLA : « Most open interest » et « By expiration » tiennent dans 390 px */
+  html[data-ds="2"] table.ds-hub-oi th:nth-child(n+5),html[data-ds="2"] table.ds-hub-oi td:nth-child(n+5){display:none}
+  html[data-ds="2"] table.ds-hub-exp th:nth-child(6),html[data-ds="2"] table.ds-hub-exp th:nth-child(7),html[data-ds="2"] table.ds-hub-exp th:nth-child(9),
+  html[data-ds="2"] table.ds-hub-exp td:nth-child(6),html[data-ds="2"] table.ds-hub-exp td:nth-child(7),html[data-ds="2"] table.ds-hub-exp td:nth-child(9){display:none}
+}

@@ -1,0 +1,96 @@
+/* Design v2 (flag design2) : pages de détail (fonds, élus, initiés, cryptos, thèmes, indicateurs, leçons, articles). Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte. */
+
+/* Portée : chaque gabarit du groupe s'ouvre sur <div class="dt dt-<page>"> (posé seulement drapeau allumé). */
+
+/* ===== Commun au groupe ===== */
+/* l'icône « i » : 11 px au bureau, 12 px sur téléphone et tablette */
+html[data-ds="2"] .dt .pi-info{font-size:var(--pi-t11)}
+@media (max-width:1023.98px){html[data-ds="2"] .dt .pi-info{font-size:var(--pi-t12)}}
+/* titre de section (ui.section) : un bandeau */
+html[data-ds="2"] .dt div.items-end.mt-8.mb-3:has(>div>h2){background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin-top:22px;margin-bottom:10px;align-items:baseline}
+html[data-ds="2"] .dt div.items-end.mt-8.mb-3>div>h2{font-size:var(--pi-t16);font-weight:600;margin:0;font-family:var(--pi-font-sans)}
+html[data-ds="2"] .dt div.items-end.mt-8.mb-3 .pi-sub{font-size:var(--pi-t12);color:rgb(var(--pi-ink-3));margin:0}
+/* en-tête de carte à liste : bandeau, la liste garde son cadre */
+html[data-ds="2"] .dt .ds-cardhead{background:rgb(var(--pi-band));border-bottom:0;border-radius:7px 7px 0 0}
+html[data-ds="2"] .dt .ds-cardhead h2{font-size:var(--pi-t16);font-weight:600;font-family:var(--pi-font-sans)}
+html[data-ds="2"] .dt .ds-cardhead p{color:rgb(var(--pi-ink-3));font-size:var(--pi-t12)}
+/* sous-titre de page et phrase-verdict */
+html[data-ds="2"] .dt p.ds-verdict{max-width:62ch}
+html[data-ds="2"] .dt .ds-big{font-size:var(--pi-t40)}
+@media (max-width:639.98px){html[data-ds="2"] .dt .ds-big{font-size:var(--pi-t28)}}
+/* tableaux : défilement dans leur cadre, jamais dans la page */
+html[data-ds="2"] .dt .overflow-x-auto{max-width:100%}
+html[data-ds="2"] .dt table.ds-table td.whitespace-normal,html[data-ds="2"] .dt table.ds-table td.wrap{white-space:normal}
+
+/* ===== /crypto/<pièce> ===== */
+html[data-ds="2"] .dt-crypto-coin h1{font-size:var(--pi-t28);line-height:1.15}
+html[data-ds="2"] .dt-crypto-coin h1>span.text-ink-mute{font-size:var(--pi-t16)}
+
+/* ===== /congress/<élu> ===== */
+/* la carte du résultat garde sa hauteur, plus de grand vide sous elle */
+html[data-ds="2"] .dt-congress-member>.grid{align-items:start}
+
+/* ===== /crypto/heatmap ===== */
+/* le texte des cases suivait la taille de la case (jusqu'à 4 px) : nom à 13 px, variation à 11 px, la flèche des petites cases disparaît (la couleur dit déjà le sens) */
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums:not([aria-hidden]){font-size:var(--pi-t13)!important}
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums~span.nums{font-size:var(--pi-t11)!important}
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span[aria-hidden]{display:none}
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums>span[aria-hidden]{font-size:var(--pi-t11)!important}
+/* une case trop petite pour son texte n'en porte plus (le titre au survol et le lien restent) */
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a{container-type:size}
+@container (max-width:46px){html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span{display:none}}
+@container (max-height:20px){html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span{display:none}}
+@container (max-height:38px){html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums~span.nums{display:none}}
+@container (max-width:56px){html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums~span.nums{display:none}}
+
+/* une étiquette de donnée n'est pas un lien : neutre, pas violette (ds-pt pose le fond et la couleur, la classe Tailwind de l'étiquette s'efface) */
+html[data-ds="2"] .dt .ds-pt.text-accent{color:rgb(var(--pi-ink-mute))!important}
+html[data-ds="2"] .dt .ds-pt.bg-accent\/10{background:rgb(var(--pi-band))}
+/* téléphone : un tableau plus large que l'écran défile dans son cadre, jamais dans la page */
+@media (max-width:639.98px){html[data-ds="2"] .dt table.ds-table{display:block;max-width:100%;overflow-x:auto}}
+
+/* ===== /flow/<titre> ===== */
+/* les deux cartes du milieu gardent leur propre hauteur */
+html[data-ds="2"] .dt-ticker-flow .grid.lg\:grid-cols-2{align-items:start}
+
+/* ===== /stock/<titre> ===== */
+/* titre de chaque angle : un bandeau, la question reste dessous */
+html[data-ds="2"] .dt-stock-public section>h2.font-serif{font-size:var(--pi-t16);font-weight:600;font-family:var(--pi-font-sans);background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin:0 0 8px}
+html[data-ds="2"] .dt-stock-public section>h2.font-serif+p{padding:0 12px}
+
+/* ===== /themes/<thème> ===== */
+/* le nuage de points : une étiquette en bord de cadre ne sort plus de la page */
+html[data-ds="2"] .dt-theme-detail .relative.w-full.rounded-lg[style*="height:230px"]{overflow:hidden}
+html[data-ds="2"] .dt-theme-detail .ds-cp.w-16{width:auto;white-space:nowrap}
+
+/* ===== /hiring ===== */
+/* la colonne des services passe à la ligne : la colonne « Board » reste visible */
+html[data-ds="2"] .dt-hiring td.whitespace-nowrap:nth-child(6){white-space:normal;min-width:16rem}
+
+/* ===== /emergence ===== */
+/* le stade d'un thème n'est ni un gain ni une perte : trois teintes de série, pas de vert */
+html[data-ds="2"] .dt-emergence .ds-d-birth{background:rgb(var(--pi-ink))}
+html[data-ds="2"] .dt-emergence .ds-d-spread{background:rgb(var(--pi-series-2))}
+html[data-ds="2"] .dt-emergence .ds-d-main{background:rgb(var(--pi-series-3))}
+
+/* ===== /congress-trades/<élu> ===== */
+/* le résultat vit dans une tuile sur quatre colonnes : 28 px, pas 40 */
+html[data-ds="2"] .dt-congress-member-public .ds-big{font-size:var(--pi-t28)}
+
+/* texte pâle par opacité : un seul niveau gris (ink-3), pas d'opacité sur le texte */
+html[data-ds="2"] .dt span.opacity-60{opacity:1;color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .dt .ov-chip .opacity-80{opacity:1}
+
+/* ===== chips call et put : le petit chiffre dans la pastille garde le contraste de la pastille ===== */
+html[data-ds="2"] .dt .ds-cp .text-ink-mute{color:inherit}
+
+/* ===== /option/<contrat> ===== */
+/* téléphone : les cinq courbes gardent leur échelle (640 de large), elles défilent dans leur cadre, le texte reste à 12 px */
+@media (max-width:639.98px){
+  html[data-ds="2"] .dt-option-contract .ds-chart{overflow-x:auto}
+  html[data-ds="2"] .dt-option-contract .ds-chart svg{min-width:640px;width:640px}
+  html[data-ds="2"] .dt-option-contract .ds-chart svg text{font-size:var(--pi-t12)}
+}
+html[data-ds="2"] .dt-option-contract .lg\:col-span-2{min-width:0;max-width:100%}
+html[data-ds="2"].dark .dt .ds-cp .text-ink-mute{color:inherit!important}
