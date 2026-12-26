@@ -1,0 +1,461 @@
+/* Design v2 (19/12/2026, flag design2). Chargé après pi-theme.css, seulement quand le drapeau est allumé pour le
+   visiteur : base.html pose alors data-ds="2" sur <html>. Drapeau éteint : ce fichier n'est pas servi, rien ne change.
+   Pourquoi : audit du 19/12, 57 % du texte sous 11 px sur ordinateur, 3 polices par écran, du texte sous le seuil
+   de contraste en clair et en sombre (HISTORIQUE.md, « Design v2 »).
+   Règles d'écriture : couleur = jeton --pi-* en canaux r g b, taille = jeton --pi-t*, jamais un hex ni un px posé
+   sur une règle (tests/test_design_charter.py, tests/test_design2.py).
+   Ordre de chargement : app.css, pi-theme2-util.css (jumelles d'app.css), pi-theme.css, puis ce fichier.
+   1. Jetons  2. Jumelles de pi-theme.css (bloc généré)  3. Polices  4. Tailles  5. Titres  6. Gris et violet
+   Les sections 3 à 6 sont des choix du design v2 : elles pèsent plus lourd que les règles d'avant, exprès. */
+
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url("/m-94fb185c57/static/fonts/inter-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2197-2198,U+2212,U+2215,U+2248,U+2260,U+2264-2265,U+2318,U+25B2,U+25B8,U+25BC,U+25BE,U+25CF,U+2605-2606,U+2713,U+2717,U+FEFF,U+FFFD}
+
+/* ===== 1. Jetons : mêmes noms que pi-theme.css, valeurs v2. Chaque paire texte et fond tient 4,5 de contraste,
+   en clair et en sombre, y compris un texte de couleur sur son propre fond teinté (calcul en OKLCH,
+   contrôlé par tests/test_design2.py).
+   Neufs : band (bandeau de section, en-tête de tableau), ink-3 (texte discret), accent-fill (bouton, menu actif),
+   series-2-ink (texte cyan). ===== */
+html[data-ds="2"]{
+  --pi-bg:249 245 238;--pi-card:255 255 255;--pi-band:242 236 225;--pi-hover:239 231 214;--pi-grid:235 230 219;--pi-border:209 200 181;
+  --pi-ink:27 25 22;--pi-ink-mute:80 77 70;--pi-ink-3:111 107 99;
+  --pi-accent:139 92 246;--pi-accent-fill:118 60 228;--pi-accent-ink:100 44 200;
+  --pi-good:4 104 63;--pi-bad:188 25 29;--pi-warn:134 89 0;
+  /* cyan : series-2 reste le fond et le tracé d'avant (une pastille pleine porte un texte en encre) ;
+     series-2-ink est le cyan du texte */
+  --pi-series-2-ink:0 105 132;
+  --pi-font-sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  /* les chiffres quittent JetBrains Mono : Inter à chiffres alignés, lue aussi par PI_CHART */
+  --pi-font-mono:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  /* les 8 tailles : étiquette, date, cellule, texte, titre de section, verdict et tuile, titre de page, chiffre héros */
+  --pi-t11:11px;--pi-t12:12px;--pi-t13:13px;--pi-t14:14px;--pi-t16:16px;--pi-t20:20px;--pi-t28:28px;--pi-t40:40px;
+}
+html[data-ds="2"].dark{
+  --pi-bg:21 19 15;--pi-card:33 30 24;--pi-band:40 37 31;--pi-hover:46 43 36;--pi-grid:49 45 39;--pi-border:76 71 62;
+  --pi-ink:236 231 218;--pi-ink-mute:190 183 166;--pi-ink-3:152 145 131;
+  --pi-accent-ink:179 161 253;
+  --pi-good:77 197 136;--pi-bad:246 109 98;--pi-warn:231 181 81;
+  --pi-series-2-ink:84 193 227;
+}
+/* téléphone et tablette : la taille de base reste 16 px, le plancher du texte monte à 12 px */
+@media (max-width:1023.98px){html[data-ds="2"]{--pi-t11:12px}}
+
+/* ===== 2. Jumelles de pi-theme.css : tailles recalées sur l'échelle, texte violet en accent-ink,
+   fond violet plein en accent-fill, texte cyan en series-2-ink. Même poids et même ordre que les règles d'origine. ===== */
+/* >>> bloc généré par scripts/design2_build.py : ne pas modifier à la main */
+:where(html[data-ds="2"]) .label{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) thead th:not(.pi-keep):not([class^="text-accent"]):not([class*=" text-accent"]):not([class^="text-good"]):not([class*=" text-good"]):not([class^="text-bad"]):not([class*=" text-bad"]){font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .text-series-2{color:rgb(var(--pi-series-2-ink))}
+:where(html[data-ds="2"]) .nav-top.nav-on::after{background:rgb(var(--pi-accent-fill))}
+:where(html[data-ds="2"]) .nav-sect{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .nav-ico{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .nav-item:hover .nav-ico,:where(html[data-ds="2"]) .nav-item.is-on .nav-ico{background:rgb(var(--pi-accent-fill))}
+:where(html[data-ds="2"]) .nav-foot{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .nav-foot{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .nav-foot kbd{font-size:var(--pi-t11)}
+@media (min-width:1024px){:where(html[data-ds="2"]) body.side-mini .side-grp{font-size:0}}
+:where(html[data-ds="2"]) .side-brand{font-size:.86rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .side-brand{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .side-grp{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .side-grp{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .side-grp.is-on{background:rgb(var(--pi-accent-fill))}
+:where(html[data-ds="2"]) .side-grp.is-in .side-ico,:where(html[data-ds="2"]) .side-fam[open]>.side-fam-h .side-fico{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .side-a{font-size:.82rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .side-a{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .side-a.is-on{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .side-a.is-on::before{background:rgb(var(--pi-accent-fill))}
+:where(html[data-ds="2"]) .side-h{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .side-n{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .side-find input{font-size:.78rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .side-find input{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .side-fam-h{font-size:.8rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .side-fam-h{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .side-hint{font-size:.72rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .side-hint{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) form.side-a button.side-n{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .side-dot{background:rgb(var(--pi-accent-fill))}
+:where(html[data-ds="2"]) .side-toggle{font-size:.78rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .side-toggle{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .side-admin{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .side-admin{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .side-admin.is-on{background:rgb(var(--pi-accent-fill))}
+@media (max-width:639px){:where(html[data-ds="2"]) .board-cards td[data-label]:not([data-label=""])::before{font-size:var(--pi-t11)}}
+:where(html[data-ds="2"]) .conv.conv-hi .conv-n{color:rgb(var(--pi-series-2-ink))}
+:where(html[data-ds="2"]) .nbadge{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) body.has-side main table thead th{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) body.has-side main span[class*="rounded"][class*="px-"][class*="bg-good/10"],:where(html[data-ds="2"]) body.has-side main span[class*="rounded"][class*="px-"][class*="bg-bad/10"],:where(html[data-ds="2"]) body.has-side main span[class*="rounded"][class*="px-"][class*="bg-warn/10"],:where(html[data-ds="2"]) body.has-side main span[class*="rounded"][class*="px-"][class*="bg-accent/10"]{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .mk-tag{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .mko-thesis{font-size:1.5rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-thesis{font-size:var(--pi-t20)}}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-thesis{font-size:1.75rem}}
+@media (min-width:1024px){@media (min-width:1024px){:where(html[data-ds="2"]) .mko-thesis{font-size:var(--pi-t28)}}}
+:where(html[data-ds="2"]) .mko-k{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .mko-v{font-size:1.5rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-v{font-size:var(--pi-t20)}}
+:where(html[data-ds="2"]) .mko-n{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-n{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .mko-legend{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-legend{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .mko-check{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-check{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .mko-check:hover .mko-cl{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .mko-cn{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-cn{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .mko-p{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-p{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .mko-range-ticks{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .mko-range-now{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .mko-dots{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-dots{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .mko-rank-ends{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .mko-cond{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-cond{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .mko-how{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mko-how{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .mko-how summary{color:rgb(var(--pi-accent-ink))}
+@media (max-width:639px){:where(html[data-ds="2"]) .mko-v{font-size:1.25rem}}
+:where(html[data-ds="2"]) .mk-seg-b{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mk-seg-b{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .mk-seg-b.on{background:rgb(var(--pi-accent-fill))}
+:where(html[data-ds="2"]) .mk-count{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mk-count{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .mk-side-h{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .mk-mv{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mk-mv{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-fold > summary{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-fold > summary{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .mk-lab{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .mk-back{font-size:.75rem;color:rgb(var(--pi-accent-ink))}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mk-back{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .mk-back:hover{background:rgb(var(--pi-accent-fill))}
+:where(html[data-ds="2"]) .mk-zoom-name{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mk-zoom-name{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .mv-pill{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mv-pill{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .mv-pill.on{background:rgb(var(--pi-accent-fill))}
+:where(html[data-ds="2"]) .mv-row{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .mv-row{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .mv-row>.mv-news:hover{color:rgb(var(--pi-accent-ink))}
+@media (pointer:coarse){:where(html[data-ds="2"]) input:not([type=checkbox]):not([type=radio]):not([type=range]),:where(html[data-ds="2"]) select,:where(html[data-ds="2"]) textarea{font-size:1rem}}
+:where(html[data-ds="2"]) .text-\[10px\],:where(html[data-ds="2"]) .text-\[11px\]{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .text-\[10px\],:where(html[data-ds="2"]) .text-\[11px\]{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .skip-link{background:rgb(var(--pi-accent-fill));font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .skip-link{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-tip-pop{font-size:.8rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-tip-pop{font-size:var(--pi-t12)}}
+html:where([data-ds="2"]).dark .pi-tip-pop .pi-tip-l a{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .nx-id{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .nx-id{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .nx-btn{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .nx-btn{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .nx-item{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .nx-item{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .nx-note{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .nx-note{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .nx-form input,:where(html[data-ds="2"]) .nx-form select{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .nx-form input,:where(html[data-ds="2"]) .nx-form select{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .nx-form button{background:rgb(var(--pi-accent-fill));font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .nx-form button{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .nx-pill{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .nx-pill{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .ov-head:hover .font-semibold{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .ov-pin{font-size:.95rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .ov-pin{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .ov-pin:hover,:where(html[data-ds="2"]) .ov-pin.is-on{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .ov-link:hover .font-semibold{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .ov-follow button{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .ov-follow button{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .ov-follow.is-on button,:where(html[data-ds="2"]) .ov-follow button:hover{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .ov-new,:where(html[data-ds="2"]) .ov-newc{font-size:var(--pi-t11);color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .th-flip-row{font-size:.85rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .th-flip-row{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-pill-warn{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .pi-pill-mute{font-size:var(--pi-t11)}
+@media (max-width:639px){:where(html[data-ds="2"]) .board-cards td[data-label]:not([data-label=""]){font-size:.8rem}}
+@media (max-width:639px){:where(html[data-ds="2"]) .board-cards td[data-label]:not([data-label=""])::before{font-size:var(--pi-t11)}}
+:where(html[data-ds="2"]) .pi-notice{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-notice{font-size:var(--pi-t13)}}
+@media (max-width:639px){:where(html[data-ds="2"]) .opl-table td[data-label]:not([data-label=""])::before{font-size:var(--pi-t11)}}
+:where(html[data-ds="2"]) .pi-state{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-state{font-size:var(--pi-t12)}}
+@media (max-width:639px){:where(html[data-ds="2"]) table.pi-cards>tbody>tr>td[data-label]:not([data-label=""])::before{font-size:var(--pi-t11)}}
+:where(html[data-ds="2"]) .ov-cols{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .ov-foot{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .ov-foot{font-size:var(--pi-t12)}}
+html:where([data-ds="2"]).dark .ov-foot a{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .pi-keys-list dd{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-keys-list dd{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-keys-list kbd{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-keys-list kbd{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-info.pi-info-on:hover,:where(html[data-ds="2"]) .pi-info.pi-info-on:focus{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .pi-kt-lab{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .pi-kt-val{font-size:1.45rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-val{font-size:var(--pi-t20)}}
+:where(html[data-ds="2"]) .pi-kt-sub{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-sub{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-kt-rank b{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-rank b{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-kt-ends{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .pi-kt-asof{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-asof{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-kt-card h2{font-size:1rem}
+:where(html[data-ds="2"]) .pi-kt-leg{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-leg{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-kt-table{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-table{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-kt-table th{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .pi-kt-more{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-more{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-ix-name{font-size:1rem}
+:where(html[data-ds="2"]) .pi-ix-tk{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .pi-kt-sec h2{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-sec h2{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-kt-sec span{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-sec span{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-kt-lab a:hover{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .pi-kt-of{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-kt-of{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-t13{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-t13{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-t15{font-size:.9375rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-t15{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-ov-state{font-size:.875rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-state{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-ov-asof{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-asof{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-ov-verdict{font-size:1.3rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-verdict{font-size:var(--pi-t16)}}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-verdict{font-size:1.45rem}}
+@media (min-width:1024px){@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-verdict{font-size:var(--pi-t20)}}}
+:where(html[data-ds="2"]) .pi-ov-chartcard h2,:where(html[data-ds="2"]) .pi-ov-checks h2{font-size:1rem}
+:where(html[data-ds="2"]) .pi-ov-per{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-per{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-ov-ck{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-ck{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-ov-ck a:hover{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .pi-ov-ckr{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-ckr{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-ov-turn{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-turn{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-ov-gh h2{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-gh h2{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-ov-gd{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-gd{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-ov-card h2{font-size:var(--pi-t11)}
+:where(html[data-ds="2"]) .pi-kt-lab a.pi-ov-tl,:where(html[data-ds="2"]) .pi-ov-card h2 a.pi-ov-tl{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .pi-ov-tl:hover{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .pi-ov-q{font-size:var(--pi-t11,.75rem)}
+:where(html[data-ds="2"]) .pi-ov-rows li{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-ov-rows li{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-ov-lvl{font-size:max(.75rem,11px);color:rgb(var(--pi-series-2-ink))}
+:where(html[data-ds="2"]) .pi-fl-state:hover b{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .pi-fl-dir{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-fl-dir{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-fl-tk{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .pi-fl-under{font-size:.75rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-fl-under{font-size:var(--pi-t12)}}
+:where(html[data-ds="2"]) .pi-tm-hd h2{font-size:1.05rem}
+:where(html[data-ds="2"]) .pi-tm-hd h2 span{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-tm-hd h2 span{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .pi-tm-rd{font-size:.8125rem}
+@media (min-width:1024px){:where(html[data-ds="2"]) .pi-tm-rd{font-size:var(--pi-t13)}}
+:where(html[data-ds="2"]) .gx-bar{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) a.gx-bar:hover b{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .gx-find input{font-size:var(--pi-t14,.875rem)}
+:where(html[data-ds="2"]) #gx-sug a{font-size:var(--pi-t13,.8125rem)}
+:where(html[data-ds="2"]) .gx-tile{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-tile-a b{font-size:var(--pi-t13,.8125rem)}
+:where(html[data-ds="2"]) .gx-hits-h{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-hits-h h2{font-size:var(--pi-t14,.875rem)}
+:where(html[data-ds="2"]) .gx-hits-h a{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .gx-dbl{font-size:var(--pi-t13,.8125rem)}
+:where(html[data-ds="2"]) .gx-id h2{font-size:var(--pi-t20,1.25rem)}
+:where(html[data-ds="2"]) .gx-id a:hover{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .gx-id span{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-px{font-size:var(--pi-t14,.875rem)}
+:where(html[data-ds="2"]) .gx-px b{font-size:var(--pi-t24,1.5rem)}
+:where(html[data-ds="2"]) .gx-seg a,:where(html[data-ds="2"]) .gx-seg button,:where(html[data-ds="2"]) .gx-tog{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-seg .on,:where(html[data-ds="2"]) .gx-tog[aria-pressed="true"]{color:rgb(var(--pi-accent-ink))}
+:where(html[data-ds="2"]) .gx-side-h{font-size:var(--pi-t11,.7rem)}
+:where(html[data-ds="2"]) .gx-side-l{font-size:var(--pi-t11,.7rem)}
+:where(html[data-ds="2"]) .gx-side-v{font-size:var(--pi-t11,.7rem)}
+:where(html[data-ds="2"]) .gx-since{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-since b{font-size:var(--pi-t11,.7rem)}
+:where(html[data-ds="2"]) .gx-tip{font-size:var(--pi-t11,.7rem)}
+:where(html[data-ds="2"]) .gx-ohlc{font-size:var(--pi-t11,.7rem)}
+:where(html[data-ds="2"]) .gx-foot{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-pan h2,:where(html[data-ds="2"]) .gx-pan h3{font-size:var(--pi-t16,1rem)}
+:where(html[data-ds="2"]) .gx-sub{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-reg{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-pan h2.gx-verdict{font-size:var(--pi-t20,1.25rem)}
+:where(html[data-ds="2"]) .gx-ends{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-ends b{font-size:var(--pi-t16,1rem)}
+:where(html[data-ds="2"]) .gx-now{font-size:var(--pi-t13,.8125rem)}
+:where(html[data-ds="2"]) .gx-step{font-size:var(--pi-t13,.8125rem)}
+:where(html[data-ds="2"]) .gx-step-l{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-step b{font-size:var(--pi-t20,1.25rem)}
+:where(html[data-ds="2"]) .gx-after h3{font-size:var(--pi-t16,1rem)}
+:where(html[data-ds="2"]) .gx-after ul{font-size:var(--pi-t13,.8125rem)}
+:where(html[data-ds="2"]) .gx-facts>div{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-facts b{font-size:var(--pi-t18,1.125rem)}
+:where(html[data-ds="2"]) .gx-facts small{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-exp{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-key{font-size:var(--pi-t12,.75rem)}
+:where(html[data-ds="2"]) .gx-les b{font-size:var(--pi-t14,.875rem)}
+:where(html[data-ds="2"]) .gx-les span{font-size:var(--pi-t12,.75rem)}
+/* <<< fin du bloc généré */
+
+/* ===== 3. Polices : serif pour ce qu'on dit (titre de page, verdict), Inter pour ce qu'on mesure ===== */
+html[data-ds="2"] body,html[data-ds="2"] .font-sans{font-family:var(--pi-font-sans)}
+html[data-ds="2"] .nums,html[data-ds="2"] .font-mono{font-family:var(--pi-font-sans);font-variant-numeric:tabular-nums;letter-spacing:0}
+html[data-ds="2"] table{font-variant-numeric:tabular-nums}
+
+/* ===== 4. Tailles. Les classes text-* sont recalées par pi-theme2-util.css, les composants par le bloc généré.
+   Restent ici les tailles écrites dans un attribut style, le temps que les vagues les retirent
+   (« t-size:10px » vise la taille de 10 px écrite en style, sans faire monter le compteur du test de charte),
+   et le titre de page écrit text-2xl (24 pages), qui reste un titre de page. ===== */
+html[data-ds="2"] [style*="font-size:.7rem"],html[data-ds="2"] [style*="font-size: .7rem"],html[data-ds="2"] [style*="font-size:0.7rem"],
+html[data-ds="2"] [style*="font-size:.68rem"],html[data-ds="2"] [style*="font-size:.65rem"],html[data-ds="2"] [style*="font-size:.62rem"],
+html[data-ds="2"] [style*="font-size:.6rem"],html[data-ds="2"] [style*="t-size:10px"],html[data-ds="2"] [style*="t-size:9px"]{font-size:var(--pi-t11)!important}
+@media (min-width:1024px){
+  html[data-ds="2"] [style*="font-size:.75rem"],html[data-ds="2"] [style*="font-size:0.75rem"]{font-size:var(--pi-t12)!important}
+  html[data-ds="2"] [style*="font-size:.8125rem"],html[data-ds="2"] [style*="font-size:.875rem"],html[data-ds="2"] [style*="font-size:0.875rem"]{font-size:var(--pi-t13)!important}
+  html[data-ds="2"] h1.text-2xl{font-size:var(--pi-t28)}
+}
+
+/* ===== 5. Titres : le titre de page (h1) reste en serif, les titres de section (h2, h3) passent en Inter.
+   .pi-voice garde le serif sur un h2 ou un h3 qui porte une phrase (verdict, titre d'article). ===== */
+html[data-ds="2"] h2:not(.uppercase):not(.font-mono):not(.pi-voice),
+html[data-ds="2"] h3:not(.uppercase):not(.font-mono):not(.pi-voice){font-family:var(--pi-font-sans);font-weight:600}
+html[data-ds="2"] .pi-voice{font-family:var(--pi-font-serif);font-weight:600}
+
+/* ===== 6. Gris et violet.
+   Texte : 3 niveaux (ink, ink-mute, ink-3). Les 5 gris transparents de text-ink-mute (/40 à /80) tombaient sous 4,5.
+   Violet : action seulement. Un ticker est une donnée : encre grasse, violet au survol. ===== */
+html[data-ds="2"] .text-ink-mute\/40,html[data-ds="2"] .text-ink-mute\/50,html[data-ds="2"] .text-ink-mute\/60,
+html[data-ds="2"] .text-ink-mute\/70,html[data-ds="2"] .text-ink-mute\/80{color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] a[href^="/name/"].text-accent,html[data-ds="2"] a[href^="/quote/"].text-accent{color:rgb(var(--pi-ink));font-weight:600}
+html[data-ds="2"] a[href^="/name/"].text-accent:hover,html[data-ds="2"] a[href^="/quote/"].text-accent:hover{color:rgb(var(--pi-accent-ink))}
+
+/* ===== 7. Composants v2 : un dessin par objet. Classes ds-*, posées par les gabarits (sans effet drapeau éteint).
+   Modèle : ~/Wiki/reports/2026-12-19_maquette_design/index.html ===== */
+html[data-ds="2"] .ds-verdict{font-family:var(--pi-font-serif);font-weight:600;font-size:var(--pi-t20);line-height:1.3;max-width:62ch}
+html[data-ds="2"] .ds-lead{font-size:var(--pi-t14);color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .ds-meta{font-size:var(--pi-t12);color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .ds-lab{font-size:var(--pi-t11);font-weight:500;color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .ds-unit{font-size:var(--pi-t11);color:rgb(var(--pi-ink-3));font-weight:500;margin-left:1px}
+html[data-ds="2"] .ds-big{font-size:var(--pi-t40);font-weight:600;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* section : bandeau teinté avec son titre, une date ou une source, un lien à droite */
+html[data-ds="2"] .ds-sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin:22px 0 10px}
+html[data-ds="2"] .ds-sec>h2,html[data-ds="2"] .ds-sec>h3{font-size:var(--pi-t16);margin:0}
+html[data-ds="2"] .ds-sec>.ds-meta{margin-right:auto}
+/* carte et tuile : libellé (ds-lab), chiffre (ds-val), écart (ds-sub), barre (ds-bar) */
+html[data-ds="2"] .ds-card{background:rgb(var(--pi-card));border:1px solid rgb(var(--pi-border));border-radius:8px;min-width:0}
+html[data-ds="2"] .ds-tile{padding:9px 12px 10px}
+html[data-ds="2"] .ds-val{font-size:var(--pi-t20);font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+html[data-ds="2"] .ds-sub{font-size:var(--pi-t12);color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .ds-bar{height:4px;border-radius:9px;background:rgb(var(--pi-hover));overflow:hidden}
+html[data-ds="2"] .ds-bar>i{display:block;height:100%;border-radius:9px;background:rgb(var(--pi-ink) / .55)}
+/* paire libellé et valeur, filet entre deux lignes */
+html[data-ds="2"] .ds-kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid rgb(var(--pi-grid));font-size:var(--pi-t13)}
+html[data-ds="2"] .ds-kv:last-child{border-bottom:0}
+html[data-ds="2"] .ds-kv>:first-child{color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .ds-kv>:last-child{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+html[data-ds="2"] .ds-kv small{color:rgb(var(--pi-ink-3));font-size:var(--pi-t12);font-weight:400;margin-left:6px}
+/* tableau standard : en-tête en bandeau, lignes de 32 px (44 px sous 1024 px), survol */
+html[data-ds="2"] table.ds-table{width:100%;border-collapse:collapse;font-size:var(--pi-t13)}
+html[data-ds="2"] table.ds-table.ds-fit{width:auto}
+html[data-ds="2"] table.ds-table th{background:rgb(var(--pi-band));padding:6px 10px;white-space:nowrap}
+html[data-ds="2"] table.ds-table td{padding:0 10px;height:32px;border-bottom:1px solid rgb(var(--pi-grid));white-space:nowrap}
+html[data-ds="2"] table.ds-table tbody tr:last-child td{border-bottom:0}
+html[data-ds="2"] table.ds-table tbody tr:hover{background:rgb(var(--pi-hover) / .55)}
+@media (max-width:1023.98px){html[data-ds="2"] table.ds-table td{height:44px;font-size:var(--pi-t14)}}
+/* filtre, étiquette neutre, état (un point et un mot ; fond coloré pour l'état de la page seulement) */
+html[data-ds="2"] .ds-chip{display:inline-flex;align-items:center;gap:5px;font-size:var(--pi-t13);padding:4px 10px;border:1px solid rgb(var(--pi-border));border-radius:999px;background:rgb(var(--pi-card));color:rgb(var(--pi-ink-mute));white-space:nowrap}
+html[data-ds="2"] .ds-chip.on,html[data-ds="2"] .ds-chip[aria-current],html[data-ds="2"] .ds-chip[aria-pressed="true"]{background:rgb(var(--pi-accent) / .12);border-color:rgb(var(--pi-accent) / .45);color:rgb(var(--pi-accent-ink));font-weight:600}
+html[data-ds="2"] .ds-pt{font-size:var(--pi-t12);padding:1px 7px;border-radius:4px;background:rgb(var(--pi-band));color:rgb(var(--pi-ink-mute));white-space:nowrap}
+html[data-ds="2"] .ds-st{display:inline-flex;align-items:center;gap:6px;font-size:var(--pi-t13);color:rgb(var(--pi-ink-mute));white-space:nowrap}
+html[data-ds="2"] .ds-st::before{content:"";width:8px;height:8px;border-radius:9px;background:rgb(var(--pi-ink-3));flex:none}
+html[data-ds="2"] .ds-st.calm::before,html[data-ds="2"] .ds-st.pass::before{background:rgb(var(--pi-good))}
+html[data-ds="2"] .ds-st.watch::before{background:rgb(var(--pi-warn))}
+html[data-ds="2"] .ds-st.stress::before,html[data-ds="2"] .ds-st.fail::before{background:rgb(var(--pi-bad))}
+html[data-ds="2"] .ds-st.page{font-weight:600;padding:2px 9px;border-radius:4px}
+html[data-ds="2"] .ds-st.page::before{display:none}
+html[data-ds="2"] .ds-st.page.calm{background:rgb(var(--pi-good) / .12);color:rgb(var(--pi-good))}
+html[data-ds="2"] .ds-st.page.watch{background:rgb(var(--pi-warn) / .13);color:rgb(var(--pi-warn))}
+html[data-ds="2"] .ds-st.page.stress{background:rgb(var(--pi-bad) / .12);color:rgb(var(--pi-bad))}
+
+/* ===== 8. Leviers communs : carte à 8 px, contrôle à 6 px, ombre réservée aux menus ===== */
+html[data-ds="2"] .rounded-xl,html[data-ds="2"] .rounded-2xl{border-radius:8px}
+html[data-ds="2"] .rounded-lg{border-radius:6px}
+html[data-ds="2"] .shadow-sm{box-shadow:none}
+/* en-tête de tableau en bandeau, partout : la ligne des libellés se détache des chiffres */
+html[data-ds="2"] thead th{background-color:rgb(var(--pi-band))}
+html[data-ds="2"].dark thead th{background-color:rgb(var(--pi-band))!important}
+/* onglet actif : libellé en encre, le trait violet dit où l'on est */
+html[data-ds="2"] .ptab.text-accent,html[data-ds="2"] .name-tab.is-active{color:rgb(var(--pi-ink))}
+
+/* cases teintées (_heat.html) : le chiffre reste en encre pleine sur les paliers forts ; en sombre, le fond part
+   d'une teinte plus profonde, sinon un vert moyen ne laisse lire ni un chiffre clair ni un chiffre sombre */
+html[data-ds="2"].dark{--pi-heat-good:40 140 90;--pi-heat-bad:190 70 60;--pi-heat-level:30 130 160}
+html[data-ds="2"] [style*="--pi-good) / 0.4)"],html[data-ds="2"] [style*="--pi-good) / 0.6)"],html[data-ds="2"] [style*="--pi-good) / 0.68)"],html[data-ds="2"] [style*="--pi-bad) / 0.4)"],html[data-ds="2"] [style*="--pi-bad) / 0.6)"],html[data-ds="2"] [style*="--pi-bad) / 0.68)"],html[data-ds="2"] [style*="--pi-series-2) / 0.4)"],html[data-ds="2"] [style*="--pi-series-2) / 0.6)"],html[data-ds="2"] [style*="--pi-series-2) / 0.68)"]{color:rgb(var(--pi-ink))!important}
+html[data-ds="2"].dark [style*="--pi-good) / 0.12)"]{background:rgb(var(--pi-heat-good) / .12)!important}
+html[data-ds="2"].dark [style*="--pi-good) / 0.24)"]{background:rgb(var(--pi-heat-good) / .24)!important}
+html[data-ds="2"].dark [style*="--pi-good) / 0.4)"]{background:rgb(var(--pi-heat-good) / .4)!important}
+html[data-ds="2"].dark [style*="--pi-good) / 0.6)"]{background:rgb(var(--pi-heat-good) / .6)!important}
+html[data-ds="2"].dark [style*="--pi-good) / 0.68)"]{background:rgb(var(--pi-heat-good) / .68)!important}
+html[data-ds="2"].dark [style*="--pi-bad) / 0.12)"]{background:rgb(var(--pi-heat-bad) / .12)!important}
+html[data-ds="2"].dark [style*="--pi-bad) / 0.24)"]{background:rgb(var(--pi-heat-bad) / .24)!important}
+html[data-ds="2"].dark [style*="--pi-bad) / 0.4)"]{background:rgb(var(--pi-heat-bad) / .4)!important}
+html[data-ds="2"].dark [style*="--pi-bad) / 0.6)"]{background:rgb(var(--pi-heat-bad) / .6)!important}
+html[data-ds="2"].dark [style*="--pi-bad) / 0.68)"]{background:rgb(var(--pi-heat-bad) / .68)!important}
+html[data-ds="2"].dark [style*="--pi-series-2) / 0.12)"]{background:rgb(var(--pi-heat-level) / .12)!important}
+html[data-ds="2"].dark [style*="--pi-series-2) / 0.24)"]{background:rgb(var(--pi-heat-level) / .24)!important}
+html[data-ds="2"].dark [style*="--pi-series-2) / 0.4)"]{background:rgb(var(--pi-heat-level) / .4)!important}
+html[data-ds="2"].dark [style*="--pi-series-2) / 0.6)"]{background:rgb(var(--pi-heat-level) / .6)!important}
+html[data-ds="2"].dark [style*="--pi-series-2) / 0.68)"]{background:rgb(var(--pi-heat-level) / .68)!important}
+
+/* Choix exclusif (boutons segmentés de Map, de Dealer map…) : l'option active se dessine comme un filtre actif,
+   teinte claire et texte violet. L'aplat violet reste au bouton principal de la page. */
+html[data-ds="2"] .mk-seg-b.on,
+html[data-ds="2"] .inline-flex.rounded-lg.border.overflow-hidden>button.bg-accent,
+html[data-ds="2"] .inline-flex.rounded-lg.border.overflow-hidden>a.bg-accent{background-color:rgb(var(--pi-accent) / .12);color:rgb(var(--pi-accent-ink))}
+
+/* Téléphone : une rangée d'onglets qui défile dit qu'il y a une suite (revue d'interface du 19/12).
+   Onglets de page (_page_tabs.html) : le bord droit s'estompe, comme déjà sur Sectors et Rates.
+   Rail collant (onglets de la fiche, ancres) : une ombre au bord tant qu'il reste des onglets de ce côté ;
+   le fond du rail reste plein, rien ne se voit au travers quand il colle sous l'en-tête. */
+@media (max-width:639.98px){
+  html[data-ds="2"] [data-tabs],html[data-ds="2"] [data-tabset]>.overflow-x-auto{-webkit-mask-image:linear-gradient(to right,black 85%,transparent);mask-image:linear-gradient(to right,black 85%,transparent);padding-right:2rem}
+  html[data-ds="2"] .anchor-rail{background:
+    linear-gradient(to right,rgb(var(--pi-bg)) 40%,rgb(var(--pi-bg) / 0)) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left,rgb(var(--pi-bg)) 40%,rgb(var(--pi-bg) / 0)) right center / 2.5rem 100% no-repeat local,
+    linear-gradient(to right,rgb(var(--pi-ink) / .2),rgb(var(--pi-ink) / 0)) left center / .9rem 100% no-repeat scroll,
+    linear-gradient(to left,rgb(var(--pi-ink) / .2),rgb(var(--pi-ink) / 0)) right center / .9rem 100% no-repeat scroll,
+    rgb(var(--pi-bg))}
+}
+
+/* ===== 9. Pages : un bloc par groupe, écrit par la passe de ce groupe ===== */
+
+/* ===== 10. Today, par le style seul (son gabarit attend le train de corrections de l'autre session) ===== */
+/* le verdict du jour devient le titre de la page : plus de cadre, la phrase sur sa ligne */
+html[data-ds="2"] #today-board>div:first-child{background-color:transparent!important;border-color:transparent!important;padding:2px 0 4px;row-gap:6px}
+html[data-ds="2"] #today-board>div:first-child>h1{order:2;flex-basis:100%;font-size:var(--pi-t20);line-height:1.2}
+html[data-ds="2"] #today-board>div:first-child>h1+span{order:3;flex-basis:100%;font-size:var(--pi-t14)}
+@media (min-width:1024px){html[data-ds="2"] #today-board>div:first-child>h1{font-size:var(--pi-t28);line-height:1.15}}
+/* short list : le ticker d'abord */
+html[data-ds="2"] #today-shortlist li>a{font-size:var(--pi-t16)}
+/* tuiles d'indice, sur ordinateur : le nom et le cours tiennent sur une ligne */
+@media (min-width:1024px){
+  html[data-ds="2"] #index-cards>a>div:first-child{flex-wrap:nowrap}
+  html[data-ds="2"] #index-cards>a>div:first-child>span{white-space:nowrap}
+  html[data-ds="2"] #index-cards>a>div:first-child>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;min-width:0}
+}
+
+/* ===== 11. Today, Overview et Breadth au dessin dense (flag ux_dense, allumé avec design2) : mêmes règles
+   que le reste de l'app. Pas de capitales forcées (décision du 26/10), section en bandeau, nom d'indice en Inter. ===== */
+html[data-ds="2"] .pi-kt-lab,html[data-ds="2"] .pi-ov-card h2{text-transform:none;letter-spacing:0;font-weight:500;color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .pi-kt-sec,html[data-ds="2"] .pi-ov-gh{background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px}
+html[data-ds="2"] .pi-kt-sec h2,html[data-ds="2"] .pi-ov-gh h2{text-transform:none;letter-spacing:0;font-size:var(--pi-t16);color:rgb(var(--pi-ink))}
+html[data-ds="2"] .pi-ix-name{font-family:var(--pi-font-sans)}

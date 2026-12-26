@@ -1,0 +1,337 @@
+/* Design v3 (23/12/2026, drapeau design3) : la finition. Chargé après pi-theme2.css, seulement drapeau allumé :
+   base.html pose alors data-ds3 sur <html>. Drapeau éteint : ce fichier n'est pas servi, rien ne change.
+   Le v2 a réglé la lecture (tailles, contraste, une police). Le v3 règle l'allure : des surfaces posées au lieu
+   de cadres, des filets à peine visibles, un cadre d'app calme, des logos ronds, du mouvement au survol.
+   Identité gardée : crème, φ violet, titres en serif, chiffres en Inter. Aucune taille de texte ne change ici.
+   1. Jetons  2. Filets  3. Cartes  4. Tableaux  5. Cadre de l'app  6. Contrôles  7. Logos  8. Mouvement  9. Pages */
+
+/* ===== 1. Jetons ===== */
+html[data-ds3]{
+  --pi-border:228 221 207;--pi-border-strong:209 200 181;--pi-grid:240 235 226;--pi-band:245 241 233;--pi-hover:243 237 225;
+  --pi-side:245 240 231;--pi-shade:84 62 22;--pi-shade-deep:50 36 10;
+  --pi-r-s:8px;--pi-r-m:12px;--pi-r-l:16px;
+  --pi-sh-1:0 0 0 1px rgb(var(--pi-shade) / .05),0 1px 2px rgb(var(--pi-shade) / .05),0 2px 6px -2px rgb(var(--pi-shade) / .05);
+  --pi-sh-2:0 0 0 1px rgb(var(--pi-shade) / .06),0 2px 4px rgb(var(--pi-shade) / .05),0 10px 24px -8px rgb(var(--pi-shade) / .14);
+  --pi-sh-3:0 0 0 1px rgb(var(--pi-shade) / .07),0 16px 48px -12px rgb(var(--pi-shade-deep) / .28);
+  --pi-ease:cubic-bezier(.2,.7,.2,1);--pi-fast:.14s;
+}
+html[data-ds3].dark{
+  /* fond et carte : ceux du v2 (les .bg-white du sombre sont écrits en dur dans pi-theme.css) */
+  --pi-band:40 37 31;--pi-hover:44 41 34;--pi-grid:44 40 34;--pi-border:54 50 42;--pi-border-strong:82 76 66;
+  --pi-side:25 23 19;--pi-shade:255 244 220;--pi-shade-deep:0 0 0;
+  --pi-sh-1:0 0 0 1px rgb(var(--pi-shade) / .07),0 1px 2px rgb(var(--pi-shade-deep) / .35);
+  --pi-sh-2:0 0 0 1px rgb(var(--pi-shade) / .11),0 10px 24px -8px rgb(var(--pi-shade-deep) / .6);
+  --pi-sh-3:0 0 0 1px rgb(var(--pi-shade) / .12),0 16px 48px -12px rgb(var(--pi-shade-deep) / .7);
+}
+
+/* ===== 2. Filets : un trait sépare, il ne dessine plus de boîte ===== */
+html[data-ds3] .border-sepia-border{border-color:rgb(var(--pi-border))!important}
+html[data-ds3] .divide-sepia-border>:not([hidden])~:not([hidden]){border-color:rgb(var(--pi-grid))!important}
+html[data-ds3] main tr.border-t,html[data-ds3] main li.border-t,html[data-ds3] main .border-t.border-sepia-border,
+html[data-ds3] main .border-b.border-sepia-border{border-color:rgb(var(--pi-grid))!important}
+
+/* ===== 3. Cartes : une surface blanche posée sur la crème, sans cadre ===== */
+html[data-ds3] main :is(section,div,article,details,a,li,form,ul,ol,figure,aside).bg-white.border,
+html[data-ds3] main :is(section,div,article,details,a,li,form,ul,ol,figure,aside).bg-sepia-card.border,
+html[data-ds3] .ds-card,html[data-ds3] .pi-kt,html[data-ds3] .pi-ix{
+  border-color:transparent!important;box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+/* une carte dans une carte reste à plat : un fond teinté, pas une seconde ombre */
+html[data-ds3] main .bg-white.border .bg-white.border,html[data-ds3] main .bg-white.border .bg-sepia-card.border,
+html[data-ds3] .ds-card .ds-card{box-shadow:none;border-color:rgb(var(--pi-grid))!important;border-radius:var(--pi-r-s)}
+/* petites pièces blanches (pastilles, étiquettes) : elles gardent un bord */
+html[data-ds3] main :is(span,label,kbd,summary).bg-white.border,html[data-ds3] main .rounded-full.bg-white.border{
+  box-shadow:none;border-color:rgb(var(--pi-border))!important;border-radius:999px}
+/* carte cliquable : elle se soulève */
+html[data-ds3] main a.bg-white.border,html[data-ds3] a.pi-ix,html[data-ds3] a.ds-card{transition:box-shadow var(--pi-fast) var(--pi-ease),transform var(--pi-fast) var(--pi-ease)}
+@media (hover:hover){
+  html[data-ds3] main a.bg-white.border:hover,html[data-ds3] a.pi-ix:hover,html[data-ds3] a.ds-card:hover{box-shadow:var(--pi-sh-2);transform:translateY(-1px)}
+}
+/* bandeau de section : plus de fond, un titre et de l'air */
+html[data-ds3] .ds-sec,html[data-ds3] .pi-kt-sec,html[data-ds3] .pi-ov-gh{background:transparent;padding:0 2px;margin-top:28px}
+
+/* ===== 4. Tableaux : libellés discrets, lignes fines, survol ===== */
+html[data-ds3] thead th,html[data-ds3].dark thead th{background-color:transparent!important;color:rgb(var(--pi-ink-3));font-weight:500;letter-spacing:.01em;border-bottom:1px solid rgb(var(--pi-grid))}
+html[data-ds3] table.ds-table th{background:transparent}
+html[data-ds3] main tbody tr{transition:background-color var(--pi-fast)}
+html[data-ds3] main tbody tr.border-t:first-child{border-top-color:transparent!important}
+
+/* ===== 5. Cadre de l'app ===== */
+html[data-ds3] aside.side-nav{background:rgb(var(--pi-side));border-right-color:rgb(var(--pi-border))}
+html[data-ds3] body>header{border-bottom-color:transparent!important;background-color:rgb(var(--pi-bg) / .82)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+html[data-ds3] .side-grp,html[data-ds3] .side-a{border-radius:var(--pi-r-s);transition:background-color var(--pi-fast),color var(--pi-fast)}
+/* page active : une surface claire et le texte en encre ; l'aplat violet reste au bouton principal */
+html[data-ds3] .side-grp.is-on{background:rgb(var(--pi-card));color:rgb(var(--pi-ink));box-shadow:var(--pi-sh-1)}
+html[data-ds3] .side-grp.is-on .side-ico{color:rgb(var(--pi-accent-ink))}
+html[data-ds3] .side-a.is-on{background:rgb(var(--pi-card));box-shadow:var(--pi-sh-1)}
+/* recherche : un champ plein, sans cadre */
+html[data-ds3] body>header form.bg-sepia-card.border{background:rgb(var(--pi-hover))!important;border-color:transparent!important;border-radius:999px;padding-left:14px;transition:background-color var(--pi-fast),box-shadow var(--pi-fast)}
+html[data-ds3] body>header form.bg-sepia-card.border:focus-within{background:rgb(var(--pi-card))!important;box-shadow:0 0 0 2px rgb(var(--pi-accent) / .35)}
+html[data-ds3] .status-chip{border-color:transparent!important;background:transparent!important}
+
+/* ===== 6. Contrôles ===== */
+html[data-ds3] :is(button,a,input,select,summary){transition:background-color var(--pi-fast),border-color var(--pi-fast),color var(--pi-fast),box-shadow var(--pi-fast)}
+html[data-ds3] :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid rgb(var(--pi-accent) / .55);outline-offset:2px}
+html[data-ds3] main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea).border{border-color:rgb(var(--pi-border-strong))!important;border-radius:var(--pi-r-s)}
+html[data-ds3] main button.bg-white.border,html[data-ds3] main button.border.rounded-lg,html[data-ds3] main button.border.rounded-md,html[data-ds3] .nx-btn{
+  border-color:rgb(var(--pi-border-strong))!important;border-radius:var(--pi-r-s);box-shadow:0 1px 0 rgb(var(--pi-shade) / .04)}
+html[data-ds3] .ds-chip{border-color:rgb(var(--pi-border))}
+
+/* ===== 7. Logos : une pastille ronde, la même partout ===== */
+html[data-ds3] span:has(>img[src^="/logo/"]){border-radius:999px!important;border-color:rgb(var(--pi-grid))!important;background-color:rgb(var(--pi-card))}
+html[data-ds3] span:has(>img[src^="/logo/"]).w-4{width:18px;height:18px}
+
+/* ===== 8. Mouvement ===== */
+@media (prefers-reduced-motion:reduce){html[data-ds3] *{transition:none!important}}
+
+/* ===== 9. Rythme : plus d'air entre les cartes et dans leur tête, sur ordinateur ===== */
+@media (min-width:1024px){
+  html[data-ds3] main .flex.flex-col.gap-3,html[data-ds3] main .grid.gap-3,html[data-ds3] .pi-ix-grid,html[data-ds3] .pi-kt-grid{gap:16px}
+  html[data-ds3] main .bg-white.border>.border-b:first-child,html[data-ds3] main .bg-white.border>.px-3{padding-left:16px;padding-right:16px}
+  html[data-ds3] main .bg-white.border>.border-b:first-child{padding-top:12px;padding-bottom:10px}
+  html[data-ds3] main .bg-white.border table :is(th,td):first-child{padding-left:16px}
+  html[data-ds3] main .bg-white.border table :is(th,td):last-child{padding-right:16px}
+}
+
+/* ===== 10. Pages ===== */
+/* Today : le verdict du jour est un titre, pas une carte */
+html[data-ds3] #today-board>div:first-child{box-shadow:none}
+/* Fiche : le prix est le chiffre héros de la page ; la variation du jour se lit dans une pastille.
+   Habillé par le parent (.nm-pxb) : aucune classe ne change sur l'élément qui porte le prix. */
+@media (min-width:1024px){
+  html[data-ds3] .nm-pxb>div:first-child{font-size:var(--pi-t40);letter-spacing:-.025em}
+  html[data-ds3] .nm-name{letter-spacing:-.01em}
+}
+html[data-ds3] .nm-pxb>div.text-good,html[data-ds3] .nm-pxb>div.text-bad{display:inline-block;padding:2px 9px;border-radius:999px}
+html[data-ds3] .nm-pxb>div.text-good{background:rgb(var(--pi-good) / .1)}
+html[data-ds3] .nm-pxb>div.text-bad{background:rgb(var(--pi-bad) / .1)}
+/* logo de la fiche : rond, posé */
+html[data-ds3] main>div:first-of-type span:has(>img[src^="/logo/"]){box-shadow:var(--pi-sh-1);border-color:transparent!important}
+
+/* ===== 11. Cartes maison (classes propres à une famille de pages) : même surface que les autres ===== */
+html[data-ds3] .kd-box,html[data-ds3] .mp-card,html[data-ds3] .pi-kt-card{border-color:transparent!important;box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+html[data-ds3] .mp-card .mp-card,html[data-ds3] .pi-kt-card .pi-kt-card{box-shadow:none;border-color:rgb(var(--pi-grid))!important;border-radius:var(--pi-r-s)}
+html[data-ds3] .dcard{border-top-color:rgb(var(--pi-grid))}
+html[data-ds3] main [class*="border-sepia-border/"]{border-color:rgb(var(--pi-grid))!important}
+/* une carte que le v2 a mise à plat (sans fond) ne porte pas d'ombre */
+html[data-ds3] main :is(section,div,article,details,a,li,form,ul,ol).ds-flat.bg-white.border{box-shadow:none}
+/* une pastille reste une pastille, quel que soit son fond : un bord fin, pas d'ombre */
+html[data-ds3] main :is(a,div,span,li,label,button).rounded-full.bg-sepia-card.border,html[data-ds3] main :is(a,div,span,li,label,button).ds-chip.border{
+  box-shadow:none;border-radius:999px;border-color:rgb(var(--pi-border))!important}
+/* titre sans logo : la pastille d'initiales est ronde, comme un logo */
+html[data-ds3] main span.relative.overflow-hidden.rounded-md.border{border-radius:999px;border-color:rgb(var(--pi-grid))!important}
+
+/* ── 12. Blocs communs relevés par les passes de groupe ── */
+/* lecture IA et encadrés beiges : seuls sur la page, une surface posée ; dans une carte, un aplat teinté sans cadre */
+html[data-ds3] main :is(div,details,section).border[class*="bg-sepia-hover/"]{
+  background-color:rgb(var(--pi-card))!important;border-color:transparent!important;box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+html[data-ds3] main :is(.bg-white,.bg-sepia-card,.dcard,.ds-card,.pi-kt-card) :is(div,details,section).border[class*="bg-sepia-hover/"]{
+  background-color:rgb(var(--pi-hover) / .5)!important;box-shadow:none;border-radius:var(--pi-r-s)}
+/* en-tête de tableau en bandeau beige (classe posée dans le gabarit) : même tête calme qu'ailleurs */
+html[data-ds3] main thead.bg-sepia-hover,html[data-ds3].dark main thead.bg-sepia-hover{background-color:transparent!important}
+/* un tableau dans sa carte ne porte pas une seconde ombre */
+html[data-ds3] main :is(.bg-white,.bg-sepia-card).border table.ds-table{box-shadow:none}
+/* sombre : la tête d'une carte n'hérite pas du fond de la barre du haut */
+html[data-ds3].dark main :is(.pi-kt-card,.bg-white,.bg-sepia-card)>header{background-color:transparent!important}
+@media (min-width:1024px){html[data-ds3] main .grid.gap-4{gap:16px}}
+
+
+/* ══ ds3-fiche.css ══ */
+/* Design v3, groupe fiche : /name, /options/<ticker>, cadre de /chart */
+
+/* Fiche : boutons Follow, Alert, Plan et menu ... posés comme des surfaces, plus de vieux bord */
+html[data-ds3] #name-bar .nx-btn:not(.nx-on){background:rgb(var(--pi-card));border-color:transparent!important;box-shadow:var(--pi-sh-1);color:rgb(var(--pi-ink))}
+html[data-ds3] #name-bar .nx-btn:not(.nx-on):hover,html[data-ds3] #name-bar .nx-menu[open]>.nx-btn{background:rgb(var(--pi-hover));box-shadow:var(--pi-sh-2)}
+html[data-ds3] #name-bar .nx-btn.nx-on{border-color:rgb(var(--pi-accent) / .35)!important;box-shadow:none}
+/* Fiche : menus déroulés et filet sous les onglets */
+html[data-ds3] #name-bar{border-bottom-color:rgb(var(--pi-border))}
+html[data-ds3] #name-bar .nx-pop{border-color:transparent;border-radius:var(--pi-r-m);box-shadow:var(--pi-sh-3)}
+html[data-ds3] #name-bar .nx-sep{border-top-color:rgb(var(--pi-grid))}
+
+/* Fiche : logo de repli (sans image) rond comme les vrais logos */
+html[data-ds3] main span.rounded-md.overflow-hidden.align-middle.border{border-radius:999px;border-color:rgb(var(--pi-grid))!important}
+
+/* Fiche : tuiles beiges (ratios, risque, Street view, prévision des analystes) en surfaces blanches */
+html[data-ds3] main div.rounded-lg.bg-sepia-hover\/40{background:rgb(var(--pi-card));box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+html[data-ds3] main .bg-white.border div.rounded-lg.bg-sepia-hover\/40{background:rgb(var(--pi-hover) / .4);box-shadow:none;border-radius:var(--pi-r-s)}
+
+/* Fiche : cartes de « The thesis », cadre beige remplacé par une surface */
+html[data-ds3] main .dcard .grid>div.border.rounded-lg.border-sepia-border{background:rgb(var(--pi-card));border-color:transparent!important;box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+
+/* Fiche : pastilles des titres comparables en bas de page */
+html[data-ds3] main .dcard a.rounded-lg.border[href^="/name/"]{background:rgb(var(--pi-card));border-color:transparent!important;box-shadow:var(--pi-sh-1);border-radius:999px;padding-left:6px;padding-right:12px}
+html[data-ds3] main .dcard a.rounded-lg.border[href^="/name/"]:hover{box-shadow:var(--pi-sh-2)}
+
+/* Fiche : le pli « More key stats » ne colle plus au pli du dessus */
+html[data-ds3] main details.group.bg-white.border{margin-top:12px}
+
+/* Hub d'options : onglets en pastilles et bouton « Flow, dealer positioning » en surfaces */
+html[data-ds3] main div:has(>a[href^="/options/"])>a.rounded-full.border.border-sepia-border{background:rgb(var(--pi-card));border-color:transparent!important;box-shadow:var(--pi-sh-1)}
+html[data-ds3] main details.group>summary.rounded-lg.border.bg-sepia-card{border-color:transparent!important;box-shadow:var(--pi-sh-1)}
+
+/* Téléphone : boutons de la fiche et pastilles d'options à 40 px de haut */
+@media (max-width:640px){
+  html[data-ds3] #name-bar .nx-btn{min-height:40px}
+  html[data-ds3] main div:has(>a[href^="/options/"])>a.rounded-full.border{display:inline-flex;align-items:center;min-height:40px}
+  html[data-ds3] main .dcard a.rounded-lg.border[href^="/name/"]{min-height:40px}
+}
+
+/* ══ ds3-screeners.css ══ */
+/* Design v3, groupe screeners : /screeners, /lineup, /builder, /missed-by-ai, /discover, /wizards, /movers, /highs-lows, /trends, /themes */
+
+/* Screeners : les deux titres en tête sont des tuiles posées, plus des boîtes */
+html[data-ds3] a.ds-multi-t{border-color:transparent;box-shadow:var(--pi-sh-1);border-radius:999px}
+
+/* Screeners (un tableau) : le filet de la colonne graphique figée devient discret */
+html[data-ds3] main tr.board-row>td.sticky.border-l,html[data-ds3] main .board-table th.border-l{border-color:rgb(var(--pi-grid))!important}
+
+/* Builder : formulaire de filtres calme, champs au bord clair */
+html[data-ds3] main:has(.bld-card) .bg-white.border :is(input:not([type=checkbox]),select).border{border-color:rgb(var(--pi-border))!important}
+
+/* Missed by AI, téléphone : la colonne « Turning up » sortait de la carte, on resserre les cellules */
+@media (max-width:639px){html[data-ds3] main .pi-fl-list table :is(th,td){padding-left:2px;padding-right:2px}}
+
+/* Discover : le v2 avait mis les cartes à plat avec un anneau fantôme ; on leur rend une surface */
+html[data-ds3] main div.disc-card.bg-white.border{background-color:rgb(var(--pi-card));box-shadow:var(--pi-sh-1);padding:12px 16px}
+html[data-ds3] main div.disc-card>.ds-sec{margin-top:0}
+/* Discover, téléphone : la ligne de contexte passe à la ligne au lieu d'être coupée */
+@media (max-width:639px){html[data-ds3] main div.disc-card a.flex>.truncate.text-ink-mute{white-space:normal}
+  html[data-ds3] #disc-themes a.flex{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:0}
+  html[data-ds3] #disc-themes a.flex>.truncate.text-ink-mute{grid-column:1/-1}}
+
+/* Wizards : les tuiles du consensus sont des aplats teintés dans la carte */
+html[data-ds3] main details.menu a.rounded-lg.border{border-color:transparent!important;background-color:rgb(var(--pi-band));border-radius:var(--pi-r-s)}
+html[data-ds3] main details.menu a.rounded-lg.border:hover{background-color:rgb(var(--pi-hover));box-shadow:var(--pi-sh-1)}
+/* Wizards : initiales des maîtres en pastilles rondes et régulières, lisibles sur la tuile */
+html[data-ds3] main details.menu a.rounded-lg .wz-mono{width:22px;height:22px;background-color:rgb(var(--pi-card))}
+html[data-ds3] main .wz-card .wz-mono{border-color:transparent!important}
+
+/* Movers : deux colonnes en cartes, titres de presse sur trois lignes au plus au lieu d'une coupée */
+html[data-ds3] #mv-board>.mv-col{background-color:rgb(var(--pi-card));box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m);overflow:hidden}
+html[data-ds3] #mv-board>.mv-col>div:last-child{border-bottom-color:transparent!important}
+html[data-ds3] #mv-board .mv-row>.mv-news{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+/* Movers, téléphone : le titre de presse passe sous les chiffres, sur toute la largeur */
+@media (max-width:639px){html[data-ds3] #mv-board .mv-row>.mv-news{grid-column:1/-1;-webkit-line-clamp:2}}
+
+/* Highs/Lows et Trends : les pastilles cliquables restent des pastilles, pas des cartes */
+html[data-ds3] main:has(.tr-row) a.ds-chip.border:not(.on),
+html[data-ds3] main a.rounded-full.bg-sepia-card.border{border-color:rgb(var(--pi-border))!important;box-shadow:none;border-radius:999px}
+html[data-ds3] main:has(.tr-row) a.ds-chip.on{border-radius:999px}
+@media (hover:hover){html[data-ds3] main a.rounded-full.bg-sepia-card.border:hover{box-shadow:var(--pi-sh-1)}}
+
+/* Themes : les tuiles colorées perdent leur cadre, la teinte les dessine */
+html[data-ds3] main a.th-tile.border{border-color:transparent!important;border-radius:var(--pi-r-m)}
+html[data-ds3] main a.th-tile.border:hover{box-shadow:var(--pi-sh-2)}
+
+/* ══ ds3-markets.css ══ */
+/* Design v3, groupe « markets » : ce que le socle pi-theme3.css ne couvre pas sur les pages de marché. */
+
+@media (min-width:1024px){
+  /* /market, /market-monitor, /market-timing : 16 px entre les tuiles et les cartes (rangées maison restées à 8 px) */
+  html[data-ds3] main :is(.pi-ov-strip,.pi-ov-top,.pi-ov-grid,.pi-kt-row,.pi-tm-cols,.pi-tm-col,.pi-tm-tiles){gap:16px}
+  /* mêmes pages : même écart de 16 px entre deux rangées empilées */
+  html[data-ds3] main>:is(.pi-kt-grid,.pi-ov-strip,.pi-ov-top,.pi-kt-row,.pi-tm-cols,.pi-tm-hist,.pi-tm-log){margin-bottom:16px}
+}
+
+/* /sectors : le bloc « rotation » encadré devient une surface posée */
+html[data-ds3] main .ds-rot.border{background-color:rgb(var(--pi-card))!important;border-color:transparent!important;box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+
+/* ══ ds3-options.css ══ */
+/* Design v3, groupe options et smart money. Chargé après pi-theme3.css. */
+
+/* Flow signals : les cartes .ft-card gardaient leur cadre, filets de tableau au ton commun */
+html[data-ds3] .ft-card{border-color:transparent;box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+html[data-ds3] .ft-card td{border-top-color:rgb(var(--pi-grid))}
+
+/* GEX levels : les tuiles de titres deviennent des surfaces, la tuile choisie garde son bord violet */
+html[data-ds3] a.gx-tile:not(.on){border-color:transparent;box-shadow:var(--pi-sh-1)}
+html[data-ds3] a.gx-tile{border-radius:var(--pi-r-m)}
+
+/* Screeners d'options : filet de la colonne étoile collée à droite au ton des lignes */
+html[data-ds3] main table .sticky.border-l.border-sepia-border{border-color:rgb(var(--pi-grid))!important}
+/* Screeners d'options : « Show all » ne colle plus au bord de la carte */
+html[data-ds3] main button.pi-showmore{padding:10px 16px}
+/* Screeners d'options : les jours « 120 » n'étaient plus lisibles dans leur petit champ */
+html[data-ds3] main form input.w-14{padding-left:8px;padding-right:2px}
+
+
+/* Insiders : la carte mise à plat ne porte plus d'anneau, ses tableaux deviennent les surfaces */
+html[data-ds3] main div.ds-flat.border{box-shadow:none}
+html[data-ds3].dark main div.ds-flat.border{background:transparent!important}
+html[data-ds3] .sm .ds-flat.ds-flat .overflow-x-auto{border-color:transparent;box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+html[data-ds3] main .ds-flat .overflow-x-auto table{box-shadow:none}
+
+/* Smart money (whales, congress, insiders) : plus de bandeau beige sous les titres */
+html[data-ds3] .sm h2.ds-h2sec{background:transparent;padding-left:2px;padding-right:2px}
+html[data-ds3] .sm .ds-cardhead,html[data-ds3] .sm section.js-group>div:first-child{background:transparent}
+html[data-ds3] .sm section.js-group>div:first-child{padding-left:2px;padding-right:2px}
+/* Who to follow : noms entiers dans les trois cartes du podium (coupés au téléphone) */
+html[data-ds3] main a.flex.bg-white.border .truncate{white-space:normal}
+
+/* Whale books : noms de fonds entiers (ils passent à la ligne), logo toujours à gauche */
+html[data-ds3] .sm-whales .flex.flex-wrap.min-w-0:has(>div>span.truncate){flex-wrap:nowrap}
+html[data-ds3] .sm-whales span.block.truncate{white-space:normal}
+
+/* Téléphone : « Show all » garde une cible de 40 px */
+@media (max-width:639px){
+  html[data-ds3] main button.pi-showmore{min-height:40px}
+}
+
+/* ══ ds3-desk.css ══ */
+/* Design v3, groupe desk : Today, Portfolio, Newsletter, My desk, Tools, Learn, Odds, pages visiteur. */
+
+/* Today : lignes et sous-titres alignés sur la tête de carte (16 px) */
+@media (min-width:1024px){
+  html[data-ds3] #today-shortlist>li,html[data-ds3] :is(#board-signals,#modules) .grid>div>.px-3,html[data-ds3] #modules>p,html[data-ds3] #board-signals .grid>div>div>.px-3{padding-left:16px;padding-right:16px}
+  /* Today : le sous-titre de chaque liste de Signals s'aligne sur sa colonne Ticker */
+  html[data-ds3] #board-signals .grid>div>.px-2{padding-left:16px;padding-right:16px}
+}
+/* Today : le bouton des cartes de marché était un cadre, il devient une surface */
+html[data-ds3] #board-mmap{border-color:transparent!important;box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+
+/* Portfolio : les filets de la page passent au filet à peine visible */
+html[data-ds3] .mp{--mp-line:rgb(var(--pi-grid))}
+html[data-ds3] .mp :is(input:not([type=radio]):not([type=checkbox]),select,.ph-seg){border-color:rgb(var(--pi-border-strong))}
+/* Portfolio : la v2 mettait les cartes à plat, elles redeviennent des surfaces posées */
+html[data-ds3] .ph-pg .mp-card,html[data-ds3] .ph-pg .ph-wl .wl-r{border-color:transparent;box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+html[data-ds3] .ph-pg .mp-card .mp-card{box-shadow:none;border-color:rgb(var(--pi-grid));border-radius:var(--pi-r-s)}
+/* Portfolio : plus de bandeau beige sous les titres de section */
+html[data-ds3] .ph-pg .ph-sec-h{background:transparent;padding-left:2px;padding-right:2px}
+html[data-ds3] .ph-pg .ph-grp.wlh .gh2{background:transparent;padding-left:2px;padding-right:2px}
+
+/* Today au téléphone : « Last » et « Change » se lisent sur la même ligne que leur chiffre, les lignes raccourcissent */
+@media (max-width:639px){
+  html[data-ds3] #board-signals table.pi-cards>tbody>tr>td[data-label]:not([data-label=""])::before{display:inline;margin-right:6px}
+}
+/* Today au téléphone : la colonne « What changed » passe à la ligne au lieu d'être coupée */
+@media (max-width:639px){
+  html[data-ds3] #today-board table:not(.pi-cards) td:last-child{white-space:normal;padding-right:12px}
+}
+/* Home (/desk) : la grille à filets de la v2 redevient quatre surfaces espacées de 16 px */
+html[data-ds3] .desk-grid{gap:16px;background:transparent;border-color:transparent;border-radius:0;overflow:visible}
+html[data-ds3] .desk-grid>.desk-cell{box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+/* Newsletter : « Start here » et le dernier numéro avaient été mis à plat, ils se posent comme la liste */
+html[data-ds3] #nl-featured,html[data-ds3] #nl-pinned{box-shadow:var(--pi-sh-1);border-radius:var(--pi-r-m)}
+/* Academy : les leçons sont une liste à plat depuis la v2, l'ombre du socle y dessinait des cases fantômes */
+html[data-ds3] main .sm-academy a.uxp-acad-card{box-shadow:none;border-radius:0;border-bottom-color:rgb(var(--pi-grid))!important}
+/* Academy et Odds : les titres de section perdent leur bandeau beige */
+html[data-ds3] main .sm-academy .sm-acad-h,html[data-ds3] main .sm-pm .odds-group>h2{background:transparent;padding-left:2px;padding-right:2px}
+
+/* Method (/learn) : les blocs du dedans et les deux encarts violets sont des aplats, sans cadre */
+html[data-ds3] main #lm-scans .border.border-sepia-border.rounded-lg{border-color:transparent!important;background-color:rgb(var(--pi-hover));border-radius:var(--pi-r-s)}
+html[data-ds3] main :is(details,div)[class*="bg-accent/5"].border{border-color:transparent!important;border-radius:var(--pi-r-m)}
+
+/* Odds : une carte dans une carte garde un filet léger, le bloc « Moving now » n'est plus une seconde boîte */
+html[data-ds3] main .sm-pm .bg-white.border :is(a,div,ul,ol).border.border-sepia-border{border-color:rgb(var(--pi-grid))!important;border-radius:var(--pi-r-s)}
+html[data-ds3] main #all-markets>div.border.border-sepia-border{border-color:transparent!important;padding-left:0;padding-right:0}
+/* Visiteur (login, paywall, join) : les cartes sont posées plus haut, coins larges, page avec de l'air */
+html[data-ds3] main .pub-page.pub-card.bg-white.border,html[data-ds3] main .pub-paywall .bg-white.border,html[data-ds3] main .pub-join .grid>div{box-shadow:var(--pi-sh-2);border-radius:var(--pi-r-l)}
+@media (min-width:1024px){
+  html[data-ds3] main .pub-page{margin-top:56px;margin-bottom:40px}
+}
+/* FAQ et About : la colonne de lecture est centrée, sous le bandeau d'essai */
+html[data-ds3] main>.pub-read:has(~.max-w-3xl),html[data-ds3] main>.pub-read~.max-w-3xl{max-width:48rem;margin-left:auto;margin-right:auto}
+html[data-ds3] main>.pub-read:has(~.max-w-2xl),html[data-ds3] main>.pub-read~.max-w-2xl{max-width:42rem;margin-left:auto;margin-right:auto}
+/* Sombre : le champ de Sign in restait blanc, les leçons d'Academy devenaient des pavés, l'interrupteur allumé des Alerts était invisible */
+html[data-ds3].dark main .pub-page input[type=email]{background-color:rgb(var(--pi-bg))!important;color:rgb(var(--pi-ink))}
+html[data-ds3].dark main .sm-academy a.uxp-acad-card{background-color:transparent!important}
+html[data-ds3].dark #portfolio .peer:checked+span{background-color:rgb(var(--pi-accent-fill))!important}

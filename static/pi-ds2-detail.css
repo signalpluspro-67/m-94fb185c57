@@ -1,0 +1,174 @@
+/* Design v2 (flag design2) : pages de détail (fonds, élus, initiés, cryptos, thèmes, indicateurs, leçons, articles). Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte. */
+
+/* Portée : chaque gabarit du groupe s'ouvre sur <div class="dt dt-<page>"> (posé seulement drapeau allumé). */
+
+/* ===== Commun au groupe ===== */
+/* l'icône « i » : 11 px au bureau, 12 px sur téléphone et tablette */
+html[data-ds="2"] .dt .pi-info{font-size:var(--pi-t11)}
+@media (max-width:1023.98px){html[data-ds="2"] .dt .pi-info{font-size:var(--pi-t12)}}
+/* titre de section (ui.section) : un bandeau */
+html[data-ds="2"] .dt div.items-end.mt-8.mb-3:has(>div>h2){background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin-top:22px;margin-bottom:10px;align-items:baseline}
+html[data-ds="2"] .dt div.items-end.mt-8.mb-3>div>h2{font-size:var(--pi-t16);font-weight:600;margin:0;font-family:var(--pi-font-sans)}
+html[data-ds="2"] .dt div.items-end.mt-8.mb-3 .pi-sub{font-size:var(--pi-t12);color:rgb(var(--pi-ink-3));margin:0}
+/* en-tête de carte à liste : bandeau, la liste garde son cadre */
+html[data-ds="2"] .dt .ds-cardhead{background:rgb(var(--pi-band));border-bottom:0;border-radius:7px 7px 0 0}
+html[data-ds="2"] .dt .ds-cardhead h2{font-size:var(--pi-t16);font-weight:600;font-family:var(--pi-font-sans)}
+html[data-ds="2"] .dt .ds-cardhead p{color:rgb(var(--pi-ink-3));font-size:var(--pi-t12)}
+/* sous-titre de page et phrase-verdict */
+html[data-ds="2"] .dt p.ds-verdict{max-width:62ch}
+html[data-ds="2"] .dt .ds-big{font-size:var(--pi-t40)}
+@media (max-width:639.98px){html[data-ds="2"] .dt .ds-big{font-size:var(--pi-t28)}}
+/* tableaux : défilement dans leur cadre, jamais dans la page */
+html[data-ds="2"] .dt .overflow-x-auto{max-width:100%}
+html[data-ds="2"] .dt table.ds-table td.whitespace-normal,html[data-ds="2"] .dt table.ds-table td.wrap{white-space:normal}
+
+/* ===== /crypto/<pièce> ===== */
+html[data-ds="2"] .dt-crypto-coin h1{font-size:var(--pi-t28);line-height:1.15}
+html[data-ds="2"] .dt-crypto-coin h1>span.text-ink-mute{font-size:var(--pi-t16)}
+
+/* ===== /congress/<élu> ===== */
+/* la carte du résultat garde sa hauteur, plus de grand vide sous elle */
+html[data-ds="2"] .dt-congress-member>.grid{align-items:start}
+
+/* ===== /crypto/heatmap ===== */
+/* le texte des cases suivait la taille de la case (jusqu'à 4 px) : nom à 13 px, variation à 11 px, la flèche des petites cases disparaît (la couleur dit déjà le sens) */
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums:not([aria-hidden]){font-size:var(--pi-t13)!important}
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums~span.nums{font-size:var(--pi-t11)!important}
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span[aria-hidden]{display:none}
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums>span[aria-hidden]{font-size:var(--pi-t11)!important}
+/* une case trop petite pour son texte n'en porte plus (le titre au survol et le lien restent) */
+html[data-ds="2"] .dt-crypto-heatmap .desk-only>a{container-type:size}
+@container (max-width:46px){html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span{display:none}}
+@container (max-height:20px){html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span{display:none}}
+@container (max-height:38px){html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums~span.nums{display:none}}
+@container (max-width:56px){html[data-ds="2"] .dt-crypto-heatmap .desk-only>a>span.nums~span.nums{display:none}}
+
+/* une étiquette de donnée n'est pas un lien : neutre, pas violette (ds-pt pose le fond et la couleur, la classe Tailwind de l'étiquette s'efface) */
+html[data-ds="2"] .dt .ds-pt.text-accent{color:rgb(var(--pi-ink-mute))!important}
+html[data-ds="2"] .dt .ds-pt.bg-accent\/10{background:rgb(var(--pi-band))}
+/* téléphone : un tableau plus large que l'écran défile dans son cadre, jamais dans la page */
+@media (max-width:639.98px){html[data-ds="2"] .dt table.ds-table{display:block;max-width:100%;overflow-x:auto}}
+
+/* ===== /flow/<titre> ===== */
+/* les deux cartes du milieu gardent leur propre hauteur */
+html[data-ds="2"] .dt-ticker-flow .grid.lg\:grid-cols-2{align-items:start}
+
+/* ===== /stock/<titre> ===== */
+/* titre de chaque angle : un bandeau, la question reste dessous */
+html[data-ds="2"] .dt-stock-public section>h2.font-serif{font-size:var(--pi-t16);font-weight:600;font-family:var(--pi-font-sans);background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin:0 0 8px}
+html[data-ds="2"] .dt-stock-public section>h2.font-serif+p{padding:0 12px}
+
+/* ===== /themes/<thème> ===== */
+/* le nuage de points : une étiquette en bord de cadre ne sort plus de la page */
+html[data-ds="2"] .dt-theme-detail .relative.w-full.rounded-lg[style*="height:230px"]{overflow:hidden}
+html[data-ds="2"] .dt-theme-detail .ds-cp.w-16{width:auto;white-space:nowrap}
+
+/* ===== /hiring ===== */
+/* la colonne des services passe à la ligne : la colonne « Board » reste visible */
+html[data-ds="2"] .dt-hiring td.whitespace-nowrap:nth-child(6){white-space:normal;min-width:16rem}
+
+/* ===== /emergence ===== */
+/* le stade d'un thème n'est ni un gain ni une perte : trois teintes de série, pas de vert */
+html[data-ds="2"] .dt-emergence .ds-d-birth{background:rgb(var(--pi-ink))}
+html[data-ds="2"] .dt-emergence .ds-d-spread{background:rgb(var(--pi-series-2))}
+html[data-ds="2"] .dt-emergence .ds-d-main{background:rgb(var(--pi-series-3))}
+
+/* ===== /emergence, version 2 (25/12/2026, flag emergence2) : la planche en cartes et la page d'un thème =====
+   Pièces communes reprises : .pi-kt-card, .pi-kt-table, .pi-ov-verdict, .ds-chip. Ici le peu en plus (.pi-nt-*). */
+.pi-nt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 1.1rem}
+.pi-nt-bar .ds-chip{display:inline-flex;gap:.35rem;padding:.28rem .7rem;border:1px solid rgb(var(--pi-border));border-radius:999px;font-size:.8125rem;color:rgb(var(--pi-ink-3));background:rgb(var(--pi-card));text-decoration:none}
+.pi-nt-bar .ds-chip.on{color:rgb(var(--pi-accent-ink));border-color:rgb(var(--pi-accent) / .35);background:rgb(var(--pi-accent) / .1);font-weight:600}
+.pi-nt-bar .ds-chip .nums{color:rgb(var(--pi-ink-3));font-weight:400}
+.pi-nt-seg{display:inline-flex;margin-left:auto;border:1px solid rgb(var(--pi-border));border-radius:8px;overflow:hidden;font-size:.8125rem;background:rgb(var(--pi-card))}
+.pi-nt-seg a{padding:.28rem .75rem;color:rgb(var(--pi-ink-3));text-decoration:none}
+.pi-nt-seg a.on{background:rgb(var(--pi-ink));color:rgb(var(--pi-card));font-weight:600}
+.pi-nt-week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1.6rem}
+.pi-nt-week>div{padding:.75rem 1rem;border-left:1px solid rgb(var(--pi-grid));min-width:0}
+.pi-nt-week>div:first-child{border-left:0}
+.pi-nt-k{font-size:.72rem;font-weight:600;color:rgb(var(--pi-ink-3));margin:0 0 .3rem}
+.pi-nt-week p{margin:.15rem 0;font-size:.8125rem;line-height:1.35;color:rgb(var(--pi-ink))}
+.pi-nt-week p span{color:rgb(var(--pi-ink-3))}
+.pi-nt-week a{color:inherit;font-weight:600;text-decoration:none}
+.pi-nt-week a:hover{color:rgb(var(--pi-accent-ink))}
+.pi-nt-h{display:flex;align-items:baseline;gap:.6rem;margin:1.9rem 0 .15rem}
+.pi-nt-h h2{margin:0;font-family:var(--pi-font-serif);font-size:1.3rem;font-weight:600;color:rgb(var(--pi-ink))}
+.pi-nt-h .n{font-size:.9rem;color:rgb(var(--pi-ink-3))}
+.pi-nt-sub{margin:0 0 .85rem;max-width:68ch;font-size:.8125rem;color:rgb(var(--pi-ink-3))}
+.pi-nt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.pi-nt-card{display:flex;flex-direction:column;padding:.9rem 1rem .75rem;text-decoration:none;transition:box-shadow var(--pi-fast) var(--pi-ease)}
+.pi-nt-card.hidden{display:none}
+.pi-nt-card:hover{box-shadow:var(--pi-sh-2)}
+.pi-nt-top{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:rgb(var(--pi-ink-3))}
+.pi-nt-top .e{margin-left:auto;white-space:nowrap}
+.pi-nt-top .e b{color:rgb(var(--pi-ink));font-size:.8125rem}
+.pi-nt-st{display:inline-flex;align-items:center;gap:.3rem;font-weight:600;color:rgb(var(--pi-ink))}
+.pi-nt-st i{flex:0 0 8px;width:8px;height:8px;border-radius:50%}
+.pi-nt-card h3{margin:.45rem 0 .2rem;font-family:var(--pi-font-serif);font-size:1.08rem;line-height:1.25;font-weight:600;color:rgb(var(--pi-ink))}
+.pi-nt-def{margin:0;font-size:.8rem;line-height:1.4;color:rgb(var(--pi-ink-3));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.24rem}
+.pi-nt-act{display:flex;align-items:flex-end;gap:.9rem;margin:.75rem 0 .65rem;min-height:52px}
+.pi-nt-fig{flex:0 0 auto;min-width:4.6rem}
+.pi-nt-fig b{display:block;font-size:1.45rem;line-height:1.05;font-weight:700;color:rgb(var(--pi-ink));font-variant-numeric:tabular-nums}
+.pi-nt-fig span{display:block;margin-top:.15rem;font-size:.7rem;color:rgb(var(--pi-ink-3));white-space:nowrap}
+.pi-nt-plot{flex:1 1 auto;min-width:0;height:52px}
+.pi-nt-plot svg{display:block;width:100%;height:100%}
+.pi-nt-names{margin-top:auto;border-top:1px solid rgb(var(--pi-grid))}
+.pi-nt-row{display:flex;align-items:center;gap:.55rem;padding:.38rem 0;border-bottom:1px solid rgb(var(--pi-grid));font-size:.8125rem}
+.pi-nt-row:last-child{border-bottom:0}
+.pi-nt-row .t{font-weight:600;color:rgb(var(--pi-ink))}
+.pi-nt-row .c{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgb(var(--pi-ink-3));font-size:.76rem}
+.pi-nt-row .m{white-space:nowrap;font-weight:600;color:rgb(var(--pi-ink))}
+.pi-nt-row .m small{font-weight:400;color:rgb(var(--pi-ink-3));font-size:.68rem;margin-left:.2rem}
+.pi-nt-more{padding:.35rem 0 0;font-size:.74rem;color:rgb(var(--pi-ink-3))}
+.pi-nt-none{margin:.55rem 0 0;font-size:.8125rem;font-weight:600;color:rgb(var(--pi-ink))}
+.pi-nt-ipo{margin:.2rem 0 0;font-size:.78rem;line-height:1.4;color:rgb(var(--pi-ink-3))}
+.pi-nt-all{display:inline-block;margin:.8rem 0 0;padding:0;border:0;background:none;cursor:pointer;font-size:.8125rem;font-weight:600;color:rgb(var(--pi-accent-ink))}
+.pi-nt-foot{margin:.9rem 0 0;font-size:.76rem;color:rgb(var(--pi-ink-3));max-width:80ch}
+.pi-nt-tag{display:inline-block;padding:.05rem .4rem;border-radius:4px;font-size:.68rem;font-weight:600;background:rgb(var(--pi-band));color:rgb(var(--pi-ink-3));white-space:nowrap}
+.pi-nt-tag.p{background:rgb(var(--pi-ink));color:rgb(var(--pi-card))}
+.pi-nt-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.9rem}
+.pi-nt-gap{margin-top:.9rem}
+.pi-nt-box{padding:.9rem 1rem}
+.pi-nt-box h2{margin:0 0 .6rem}
+.pi-nt-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1rem}
+.pi-nt-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:.2rem 0 .5rem}
+.pi-nt-steps span{padding-top:.4rem;border-top:4px solid rgb(var(--pi-grid));font-size:.72rem;color:rgb(var(--pi-ink-3))}
+.pi-nt-steps span.done{border-color:rgb(var(--pi-ink) / .35)}
+.pi-nt-steps span.on{border-color:rgb(var(--pi-ink));color:rgb(var(--pi-ink));font-weight:700}
+.pi-nt-since{margin:0 0 .9rem;font-size:.8rem;color:rgb(var(--pi-ink-3))}
+.pi-nt-meter{display:grid;grid-template-columns:4.2rem 1fr 2rem;align-items:center;gap:.5rem;margin:.4rem 0;font-size:.8rem;color:rgb(var(--pi-ink-3))}
+.pi-nt-meter i{display:block;height:6px;border-radius:3px;background:rgb(var(--pi-grid));overflow:hidden}
+.pi-nt-meter i u{display:block;height:100%;background:rgb(var(--pi-ink))}
+.pi-nt-meter b{text-align:right;color:rgb(var(--pi-ink));font-variant-numeric:tabular-nums}
+.pi-nt-leg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin:.1rem 0 .5rem;font-size:.74rem;color:rgb(var(--pi-ink-3))}
+.pi-nt-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:.3rem;vertical-align:-1px}
+.pi-nt-wide{min-width:620px}
+.pi-nt-co td{vertical-align:middle}
+.pi-nt-co td:first-child{white-space:normal}
+.pi-nt-co .nm{display:flex;align-items:center;gap:.6rem;min-width:0}
+.pi-nt-co .nm small{display:block;color:rgb(var(--pi-ink-3));font-size:.74rem;white-space:normal}
+.pi-nt-co td.why{text-align:left;white-space:normal;color:rgb(var(--pi-ink-3));max-width:22rem}
+.pi-nt-co th.l{text-align:left}
+@media(max-width:1100px){.pi-nt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pi-nt-grid,.pi-nt-two,.pi-nt-week{grid-template-columns:1fr}.pi-nt-week>div{border-left:0;border-top:1px solid rgb(var(--pi-grid))}.pi-nt-week>div:first-child{border-top:0}.pi-nt-seg{margin-left:0}}
+
+/* ===== /congress-trades/<élu> ===== */
+/* le résultat vit dans une tuile sur quatre colonnes : 28 px, pas 40 */
+html[data-ds="2"] .dt-congress-member-public .ds-big{font-size:var(--pi-t28)}
+
+/* texte pâle par opacité : un seul niveau gris (ink-3), pas d'opacité sur le texte */
+html[data-ds="2"] .dt span.opacity-60{opacity:1;color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] .dt .ov-chip .opacity-80{opacity:1}
+
+/* ===== chips call et put : le petit chiffre dans la pastille garde le contraste de la pastille ===== */
+html[data-ds="2"] .dt .ds-cp .text-ink-mute{color:inherit}
+
+/* ===== /option/<contrat> ===== */
+/* téléphone : les cinq courbes gardent leur échelle (640 de large), elles défilent dans leur cadre, le texte reste à 12 px */
+@media (max-width:639.98px){
+  html[data-ds="2"] .dt-option-contract .ds-chart{overflow-x:auto}
+  html[data-ds="2"] .dt-option-contract .ds-chart svg{min-width:640px;width:640px}
+  html[data-ds="2"] .dt-option-contract .ds-chart svg text{font-size:var(--pi-t12)}
+}
+html[data-ds="2"] .dt-option-contract .lg\:col-span-2{min-width:0;max-width:100%}
+html[data-ds="2"].dark .dt .ds-cp .text-ink-mute{color:inherit!important}
