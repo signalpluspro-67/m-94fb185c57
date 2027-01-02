@@ -1,0 +1,273 @@
+/* Design v2 (flag design2) : My desk, Models, Watchlist, Newsletter. Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte. */
+
+/* ===== /models (philosopher.html + _model_macros.html) =====
+   Le bloc <style> du gabarit garde son dessin ; ici on remet les tailles sur l'échelle (11 px bureau, 12 px téléphone),
+   les cartes à 8 px, les sections en bandeau, un seul chiffre héros. ===== */
+html[data-ds="2"] .mp-sub,
+html[data-ds="2"] .mp th,
+html[data-ds="2"] .mp-sm,
+html[data-ds="2"] .mp-pill,
+html[data-ds="2"] .mp-chip,
+html[data-ds="2"] .mp-kpi-l,
+html[data-ds="2"] .mp-kpi-s,
+html[data-ds="2"] .mp-yt,
+html[data-ds="2"] .mp-xt,
+html[data-ds="2"] .mp-legend,
+html[data-ds="2"] .mp-subrow td,
+html[data-ds="2"] .mp-heat,
+html[data-ds="2"] .mp-heat .h,
+html[data-ds="2"] .mp-heat .r,
+html[data-ds="2"] .mp-scale,
+html[data-ds="2"] .mp-map,
+html[data-ds="2"] .mp-map .hd,
+html[data-ds="2"] .mp-mb .bl,
+html[data-ds="2"] .mp-mb .ml,
+html[data-ds="2"] .mp-hp,
+html[data-ds="2"] .mp-hp .vl,
+html[data-ds="2"] .mp-hp .gh,
+html[data-ds="2"] .mp-rk .refl,
+html[data-ds="2"] .mp-chips label,
+html[data-ds="2"] .mp-sc .st,
+html[data-ds="2"] .ph-eyebrow,
+html[data-ds="2"] .ph-disc,
+html[data-ds="2"] .ph-day1 .dy,
+html[data-ds="2"] .ph-wk .eb,
+html[data-ds="2"] .ph-up .eb,
+html[data-ds="2"] .ph-up a.r span,
+html[data-ds="2"] .ph-gh .nm small,
+html[data-ds="2"] .ph-gh .st div,
+html[data-ds="2"] .ph-hold .co,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details summary,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .bk h4,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .src,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .tl,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .tl .lb,
+html[data-ds="2"] .ph-wp,
+html[data-ds="2"] .ph-pillw,
+html[data-ds="2"] .ph-rk .refl,
+html[data-ds="2"] .ph-rk .vals small,
+html[data-ds="2"] .ph-lg,
+html[data-ds="2"] .ph-mk .l,
+html[data-ds="2"] .ph-mk .n,
+html[data-ds="2"] .ph-upd .eb,
+html[data-ds="2"] .ph-act,
+html[data-ds="2"] .ph-sttot span,
+html[data-ds="2"] .ph-sttot small,
+html[data-ds="2"] .ph-stn,
+html[data-ds="2"] .ph-sh .eb,
+html[data-ds="2"] .ph-cb .nb span,
+html[data-ds="2"] .ph-cb .sc,
+html[data-ds="2"] .ph-ord,
+html[data-ds="2"] .ph-ord.sm,
+html[data-ds="2"] .ly2 .row small,
+html[data-ds="2"] .ph-wait2 .l,
+html[data-ds="2"] .ph-lay .lh,
+html[data-ds="2"] .ph-lay .bx span,
+html[data-ds="2"] .ph-lay .jn,
+html[data-ds="2"] .ph-lead .k,
+html[data-ds="2"] .hw .hh h3,
+html[data-ds="2"] .ly2 .row b,
+html[data-ds="2"] .ly2 .eq,
+html[data-ds="2"] .zn .bands span,
+html[data-ds="2"] .zn .acts em,
+html[data-ds="2"] .zn .acts a,
+html[data-ds="2"] .ph-seg label,
+html[data-ds="2"] .ph-grp .wt .wl,
+html[data-ds="2"] .ph-grp .gn span,
+html[data-ds="2"] .ph-grp .gn small,
+html[data-ds="2"] :is(.ph-hcard,.wl-r) .co,
+html[data-ds="2"] .ph-hcard .sz,
+html[data-ds="2"] .ph-spk-none,
+html[data-ds="2"] .ph-hcard .lg,
+html[data-ds="2"] .ph-hcard .sts .l,
+html[data-ds="2"] .wl-meta small,
+html[data-ds="2"] .ph-hcard .sts .s,
+html[data-ds="2"] .ph-hcard .rp,
+html[data-ds="2"] .ph-hcard .go1,
+html[data-ds="2"] .mt-w .ml,
+html[data-ds="2"] .ph-note,
+html[data-ds="2"] .ph-per,
+html[data-ds="2"] .ph-pg .ph-tx{font-size:var(--pi-t11)}
+@media (max-width:639px){
+html[data-ds="2"] .mp-sub,
+html[data-ds="2"] .mp th,
+html[data-ds="2"] .mp-sm,
+html[data-ds="2"] .mp-pill,
+html[data-ds="2"] .mp-chip,
+html[data-ds="2"] .mp-kpi-l,
+html[data-ds="2"] .mp-kpi-s,
+html[data-ds="2"] .mp-yt,
+html[data-ds="2"] .mp-xt,
+html[data-ds="2"] .mp-legend,
+html[data-ds="2"] .mp-subrow td,
+html[data-ds="2"] .mp-heat,
+html[data-ds="2"] .mp-heat .h,
+html[data-ds="2"] .mp-heat .r,
+html[data-ds="2"] .mp-scale,
+html[data-ds="2"] .mp-map,
+html[data-ds="2"] .mp-map .hd,
+html[data-ds="2"] .mp-mb .bl,
+html[data-ds="2"] .mp-mb .ml,
+html[data-ds="2"] .mp-hp,
+html[data-ds="2"] .mp-hp .vl,
+html[data-ds="2"] .mp-hp .gh,
+html[data-ds="2"] .mp-rk .refl,
+html[data-ds="2"] .mp-chips label,
+html[data-ds="2"] .mp-sc .st,
+html[data-ds="2"] .ph-eyebrow,
+html[data-ds="2"] .ph-disc,
+html[data-ds="2"] .ph-day1 .dy,
+html[data-ds="2"] .ph-wk .eb,
+html[data-ds="2"] .ph-up .eb,
+html[data-ds="2"] .ph-up a.r span,
+html[data-ds="2"] .ph-gh .nm small,
+html[data-ds="2"] .ph-gh .st div,
+html[data-ds="2"] .ph-hold .co,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details summary,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .bk h4,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .src,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .tl,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .tl .lb,
+html[data-ds="2"] .ph-wp,
+html[data-ds="2"] .ph-pillw,
+html[data-ds="2"] .ph-rk .refl,
+html[data-ds="2"] .ph-rk .vals small,
+html[data-ds="2"] .ph-lg,
+html[data-ds="2"] .ph-mk .l,
+html[data-ds="2"] .ph-mk .n,
+html[data-ds="2"] .ph-upd .eb,
+html[data-ds="2"] .ph-act,
+html[data-ds="2"] .ph-sttot span,
+html[data-ds="2"] .ph-sttot small,
+html[data-ds="2"] .ph-stn,
+html[data-ds="2"] .ph-sh .eb,
+html[data-ds="2"] .ph-cb .nb span,
+html[data-ds="2"] .ph-cb .sc,
+html[data-ds="2"] .ph-ord,
+html[data-ds="2"] .ph-ord.sm,
+html[data-ds="2"] .ly2 .row small,
+html[data-ds="2"] .ph-wait2 .l,
+html[data-ds="2"] .ph-lay .lh,
+html[data-ds="2"] .ph-lay .bx span,
+html[data-ds="2"] .ph-lay .jn,
+html[data-ds="2"] .ph-lead .k,
+html[data-ds="2"] .hw .hh h3,
+html[data-ds="2"] .ly2 .row b,
+html[data-ds="2"] .ly2 .eq,
+html[data-ds="2"] .zn .bands span,
+html[data-ds="2"] .zn .acts em,
+html[data-ds="2"] .zn .acts a,
+html[data-ds="2"] .ph-seg label,
+html[data-ds="2"] .ph-grp .wt .wl,
+html[data-ds="2"] .ph-grp .gn span,
+html[data-ds="2"] .ph-grp .gn small,
+html[data-ds="2"] :is(.ph-hcard,.wl-r) .co,
+html[data-ds="2"] .ph-hcard .sz,
+html[data-ds="2"] .ph-spk-none,
+html[data-ds="2"] .ph-hcard .lg,
+html[data-ds="2"] .ph-hcard .sts .l,
+html[data-ds="2"] .wl-meta small,
+html[data-ds="2"] .ph-hcard .sts .s,
+html[data-ds="2"] .ph-hcard .rp,
+html[data-ds="2"] .ph-hcard .go1,
+html[data-ds="2"] .mt-w .ml,
+html[data-ds="2"] .ph-note,
+html[data-ds="2"] .ph-per,
+html[data-ds="2"] .ph-pg .ph-tx{font-size:var(--pi-t12)}
+}
+
+/* violet en dur du bloc : texte en violet lisible (4,5 mini), fond de bouton actif = jeton */
+html[data-ds="2"] .ph-eyebrow,html[data-ds="2"] .ph-day1 .dy,html[data-ds="2"] .ph-wk .eb,html[data-ds="2"] .ph-wk a.more,html[data-ds="2"] .ph-mc .num,html[data-ds="2"] a.ph-link em,
+html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details summary,html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .src a,html[data-ds="2"] :is(.ph-hold,.ph-wl,.ph-hc) details .go,html[data-ds="2"] .ph-hcard .go1{color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .ph-eyebrow{color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .ph-eyebrow i{background:rgb(var(--pi-accent))}
+html[data-ds="2"] .ph-mc .num{background-color:rgb(var(--pi-accent) / .16)}
+html[data-ds="2"] #tf-all:checked ~ .mp-chips label[for=tf-all],html[data-ds="2"] #tf-buy:checked ~ .mp-chips label[for=tf-buy],html[data-ds="2"] #tf-sell:checked ~ .mp-chips label[for=tf-sell],html[data-ds="2"] #tf-div:checked ~ .mp-chips label[for=tf-div],
+html[data-ds="2"] #sf-all:checked ~ .mp-chips label[for=sf-all],html[data-ds="2"] #sf-screener:checked ~ .mp-chips label[for=sf-screener],html[data-ds="2"] #sf-momentum:checked ~ .mp-chips label[for=sf-momentum],html[data-ds="2"] #sf-wizard:checked ~ .mp-chips label[for=sf-wizard],
+html[data-ds="2"] #vw-c:checked ~ .ph-sec-h .ph-seg label[for=vw-c],html[data-ds="2"] #vw-t:checked ~ .ph-sec-h .ph-seg label[for=vw-t]{background:rgb(var(--pi-accent-fill));border-color:rgb(var(--pi-accent-fill))}
+html[data-ds="2"] .ph-wp.on,html[data-ds="2"] .mp-div{color:rgb(var(--pi-ink))}
+/* cartes */
+html[data-ds="2"] .ph-pg .mp-card{border-radius:8px;box-shadow:none}
+html[data-ds="2"] .ph-pg .mp-pad{padding:14px 16px}
+html[data-ds="2"] .ph-pg .ph-head{margin-bottom:4px}
+html[data-ds="2"] .ph-pg .ph-meta{margin-top:8px;font-size:var(--pi-t13)}
+/* sections en bandeau : plus d'icône dans un carré, un titre sans-serif et sa ligne d'aide */
+html[data-ds="2"] .ph-pg .ph-sec{margin-top:22px;padding-top:0;border-top:0}
+html[data-ds="2"] .ph-pg .ph-sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin:22px 0 10px}
+html[data-ds="2"] .ph-pg .ph-sec-h .ic,html[data-ds="2"] .ph-pg .ph-ch .ic,html[data-ds="2"] .ph-pg .hw .hh .ic{display:none}
+html[data-ds="2"] .ph-pg .ph-sec-h .tx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;flex:1 1 auto}
+html[data-ds="2"] .ph-pg .ph-sec-h h2{font-size:var(--pi-t16);font-weight:600;letter-spacing:0;line-height:1.3;margin:0}
+html[data-ds="2"] .ph-pg .ph-sec-h p{font-size:var(--pi-t13);line-height:1.4;margin:0;max-width:none}
+html[data-ds="2"] .ph-pg .ph-sec-h .ex{margin-left:auto}
+html[data-ds="2"] .ph-pg .ph-ch{margin-bottom:8px;gap:8px}
+html[data-ds="2"] .ph-pg .ph-ch h3{font-size:var(--pi-t14);font-weight:600;line-height:1.3}
+html[data-ds="2"] .ph-pg .ph-ch .mp-sub{font-size:var(--pi-t12);margin:2px 0 0}
+html[data-ds="2"] .ph-pg .hw .hh h3{font-size:var(--pi-t13)}
+/* tuiles du haut : la valeur du portefeuille est le chiffre héros, les cinq autres sont plus petites */
+html[data-ds="2"] .ph-pg .mp-kpis.k6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+html[data-ds="2"] .ph-pg .mp-kpis.k6>.mp-kpi:first-child{grid-column:1 / -1;padding:14px 16px}
+html[data-ds="2"] .ph-pg .mp-kpis.k6>.mp-kpi:nth-child(6){grid-column:1 / -1}
+html[data-ds="2"] .ph-pg .mp-kpi{padding:9px 12px 10px}
+html[data-ds="2"] .ph-pg .mp-ico{display:none}
+html[data-ds="2"] .ph-pg .mp-kpi .ph-per{display:none}
+html[data-ds="2"] .ph-pg .mp-kpi-v{font-size:var(--pi-t20);line-height:1.3;font-weight:600;margin-top:2px}
+html[data-ds="2"] .ph-pg .mp-kpi-v.ds-big{font-size:var(--pi-t40);line-height:1.05;margin-top:6px}
+html[data-ds="2"] .ph-pg .mp-kpi-s{font-size:var(--pi-t12);line-height:1.35}
+@media (min-width:900px){
+html[data-ds="2"] .ph-pg .mp-kpis.k6{grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr))}
+html[data-ds="2"] .ph-pg .mp-kpis.k6>.mp-kpi:first-child{grid-column:1;grid-row:1 / 3;display:flex;flex-direction:column;justify-content:center}
+html[data-ds="2"] .ph-pg .mp-kpis.k6>.mp-kpi:nth-child(6){grid-column:span 2}
+}
+/* carte des positions : la plus petite case ne garde que son code, posé en hauteur */
+html[data-ds="2"] .ph-tm .g,html[data-ds="2"] .ph-tm .s .hd b,html[data-ds="2"] .ph-tm .xs .hd b,html[data-ds="2"] .ph-tm .s .w,html[data-ds="2"] .ph-tm .xs .w,html[data-ds="2"] .ph-tm .hd b,html[data-ds="2"] .ph-tm .w{font-size:var(--pi-t11)}
+html[data-ds="2"] .ph-tm .hd b{font-size:var(--pi-t13)}
+html[data-ds="2"] .ph-tm .w{font-size:var(--pi-t16)}
+html[data-ds="2"] .ph-tm .s .hd b,html[data-ds="2"] .ph-tm .xs .hd b{font-size:var(--pi-t11)}
+html[data-ds="2"] .ph-tm .s .w,html[data-ds="2"] .ph-tm .xs .w{font-size:var(--pi-t11)}
+@media (max-width:639px){
+html[data-ds="2"] .ph-tm .g,html[data-ds="2"] .ph-tm .s .hd b,html[data-ds="2"] .ph-tm .xs .hd b,html[data-ds="2"] .ph-tm .s .w,html[data-ds="2"] .ph-tm .xs .w{font-size:var(--pi-t12)}
+html[data-ds="2"] .ph-tm .hd b{font-size:var(--pi-t14)}
+html[data-ds="2"] .ph-tm .xs .t{padding:4px 2px;align-items:center;justify-content:center}
+html[data-ds="2"] .ph-tm .xs .ft,html[data-ds="2"] .ph-tm .xs .hd>span{display:none}
+html[data-ds="2"] .ph-tm .xs .hd b{writing-mode:vertical-rl;transform:rotate(180deg);line-height:1}
+}
+/* tailles écrites en ligne dans le gabarit (attribut style) : 12 px au téléphone */
+@media (max-width:639px){
+html[data-ds="2"] .ph-pg [style*="font-size:11p"]{font-size:var(--pi-t12)!important}
+}
+/* « Waiting for their buy zone » : même bandeau que les autres sections */
+html[data-ds="2"] .ph-grp.wlh .gh2{display:block;background:rgb(var(--pi-band));border-radius:6px;padding:7px 12px;margin:22px 0 10px;border-bottom:0}
+html[data-ds="2"] .ph-grp.wlh .gh2 .ic{display:none}
+html[data-ds="2"] .ph-grp.wlh .gh2 .tx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+html[data-ds="2"] .ph-grp.wlh .gh2 h3{font-family:var(--pi-font-sans);font-size:var(--pi-t16);font-weight:600;letter-spacing:0}
+html[data-ds="2"] .ph-grp.wlh .gh2 p{font-size:var(--pi-t13);margin:0;max-width:none}
+
+/* ===== Pastille « i » des titres de page (My desk, Book, My alerts) : 11 px mini ===== */
+html[data-ds="2"] .ux-epure .pi-info{font-size:var(--pi-t11)}
+
+/* ===== /newsletter : une seule carte, un article par ligne ; /newsletter/<slug> ===== */
+html[data-ds="2"] #nl-featured,html[data-ds="2"] #nl-pinned{border-radius:8px;box-shadow:none}
+html[data-ds="2"] .nl-list{overflow:hidden}
+html[data-ds="2"] .nl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:10px 14px;border-bottom:1px solid rgb(var(--pi-grid));color:rgb(var(--pi-ink))}
+html[data-ds="2"] .nl-row:last-child{border-bottom:0}
+html[data-ds="2"] .nl-row:hover{background:rgb(var(--pi-hover) / .55)}
+html[data-ds="2"] .nl-row h2{font-size:var(--pi-t16);line-height:1.3;margin:0}
+html[data-ds="2"] .nl-row p{font-size:var(--pi-t13);color:rgb(var(--pi-ink-mute));margin:2px 0 0}
+html[data-ds="2"] .nl-side{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap}
+@media (max-width:639px){
+html[data-ds="2"] .nl-row{grid-template-columns:minmax(0,1fr)}
+html[data-ds="2"] .nl-side{justify-content:flex-start}
+}
+html[data-ds="2"] .nl-body a{color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .nl-body h2,html[data-ds="2"] .nl-body h3{font-family:var(--pi-font-serif)}
+html[data-ds="2"] .nl-body blockquote{opacity:1;color:rgb(var(--pi-ink-mute))}
+html[data-ds="2"] .nl-body figcaption{opacity:1;color:rgb(var(--pi-ink-mute));font-size:var(--pi-t12)}
+
+/* ===== /desk : les quatre cases en un seul panneau à filets ===== */
+html[data-ds="2"] .desk-start{border-radius:8px;box-shadow:none}
+html[data-ds="2"] .desk-grid{gap:1px;background:rgb(var(--pi-grid));border:1px solid rgb(var(--pi-border));border-radius:8px;overflow:hidden}
+html[data-ds="2"] .desk-cell{border:0;border-radius:0;box-shadow:none;background:rgb(var(--pi-card))}
+
+/* ===== /alerts : les listes déroulantes du formulaire « liste » restent dans leur carte ===== */
+html[data-ds="2"] #la-form>*{min-width:0;max-width:100%}

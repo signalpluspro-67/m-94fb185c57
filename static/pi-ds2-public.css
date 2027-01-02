@@ -1,0 +1,64 @@
+/* Design v2 (flag design2) : pages publiques et de compte (connexion, paywall, FAQ, légales), Chart, Grid. Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte. */
+
+/* ===== 1. Boutons =====
+   Le « Subscribe » de l'en-tête et les boutons des pages de vente (offre, paywall, fin d'essai) gardent leur dessin
+   plein : ce qui pousse l'abonnement ne change pas sans décision de Daniel. */
+html[data-ds="2"] .pub-secbtn:hover{background-color:rgb(var(--pi-hover))}
+
+/* ===== 2. Pages de lecture : FAQ, About, Terms, Privacy, What shipped =====
+   Un titre de page en serif, un texte à 14 px au moins, environ 70 caractères par ligne (60ch à 14 px). */
+html[data-ds="2"] main:has(.pub-read) h1{font-family:var(--pi-font-serif)}
+html[data-ds="2"] main:has(.pub-read) :is(p,li){font-size:var(--pi-t14);line-height:1.6;max-width:60ch}
+
+/* ===== 3. Chart (/chart/SPY) : le dessin vient de chart-shell.css et des .js, on ne corrige que par le style =====
+   Texte du canvas (prix de l'axe, dates, bougies, étiquettes tracées) : hors de portée du CSS, non mesuré.
+   3a. Violet : le texte violet passe en accent-ink (4,5 sur fond blanc, sur fond teinté et en sombre),
+       le bouton plein et la pastille « P » passent en accent-fill. */
+html[data-ds="2"] #tv.tv{--blue:rgb(var(--pi-accent-ink));--blue-soft:rgb(var(--pi-accent) / .12)}
+html[data-ds="2"] #tv .primary,html[data-ds="2"] #tv .brand{background:rgb(var(--pi-accent-fill))!important}
+html[data-ds="2"] #tv #tv-ask,html[data-ds="2"] #tv #tv-keysbtn{color:rgb(var(--pi-accent-ink))!important}
+html[data-ds="2"] #tv #cp-axis .cp-axis-on,html[data-ds="2"] #cp-axis .cp-axis-on{background:rgb(var(--pi-accent-fill));border-color:rgb(var(--pi-accent-fill))}
+/* 3b. Texte : plancher de 11 px au bureau, 12 px sous 1024 px (--pi-t11 vaut 12 là). Les tailles posées par le .js
+   dans un attribut style (10 px, .7 rem, 11 px...) sont recalées ici, sans toucher au .js. */
+html[data-ds="2"] #tv [style*="size:9px"],html[data-ds="2"] #tv [style*="size: 9px"],
+html[data-ds="2"] #tv [style*="size:10px"],html[data-ds="2"] #tv [style*="size: 10px"],
+html[data-ds="2"] #tv [style*="size:10.5px"],html[data-ds="2"] #tv [style*="size: 10.5px"],
+html[data-ds="2"] #tv [style*="size:11px"],html[data-ds="2"] #tv [style*="size: 11px"],
+html[data-ds="2"] #tv [style*="size:.6rem"],html[data-ds="2"] #tv [style*="size: 0.6rem"],
+html[data-ds="2"] #tv [style*="size:.65rem"],html[data-ds="2"] #tv [style*="size: 0.65rem"],
+html[data-ds="2"] #tv [style*="size:.68rem"],html[data-ds="2"] #tv [style*="size: 0.68rem"],
+html[data-ds="2"] #tv [style*="size:.6875rem"],html[data-ds="2"] #tv [style*="size: 0.6875rem"],
+html[data-ds="2"] #tv [style*="size:.7rem"],html[data-ds="2"] #tv [style*="size: 0.7rem"],
+html[data-ds="2"] #tv [style*="size:0.7rem"],
+html[data-ds="2"] #cp-axis,html[data-ds="2"] .cp-hilo,html[data-ds="2"] #cp-axismenu,
+html[data-ds="2"] #tv .ws-caret,html[data-ds="2"] #tv.ws #ws-menu .ws-mi kbd,html[data-ds="2"] #tv #cp-studies-help{font-size:var(--pi-t11)!important}
+html[data-ds="2"] #tv [style*="size:.72rem"],html[data-ds="2"] #tv [style*="size: 0.72rem"],
+html[data-ds="2"] #tv [style*="size:.75rem"],html[data-ds="2"] #tv [style*="size: 0.75rem"],
+html[data-ds="2"] #tv [style*="size:0.75rem"],html[data-ds="2"] #tv [style*="size:.78rem"],
+html[data-ds="2"] #tv.ws .ws-btn,html[data-ds="2"] #tv #cp-fly button,html[data-ds="2"] #tv .status{font-size:var(--pi-t12)!important}
+@media (max-width:900px){html[data-ds="2"] #tv .status{font-size:var(--pi-t11)!important}}
+/* 3c. Contraste : l'épingle des modèles (opacité .35 posée en style) et le texte discret passent en encre pleine. */
+html[data-ds="2"] #tv [data-tplpin]{opacity:1!important;color:rgb(var(--pi-ink-3))}
+html[data-ds="2"] #tv [data-tplpin]:hover{color:rgb(var(--pi-ink))}
+html[data-ds="2"] #tv .legendrows .ico{opacity:1}
+html[data-ds="2"] #tv .tip:hover:after,html[data-ds="2"] #tv .rail .tip:hover:after,html[data-ds="2"] #tv .icons .tip:hover:after{background:rgb(var(--pi-ink));color:rgb(var(--pi-card))}
+/* 3d. Barre d'outils sous 900 px : elle défile de côté et ne pousse pas la page ; un doigt la fait glisser sans accrocher le menu ouvert */
+@media (max-width:900px){html[data-ds="2"] #tv .top{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}}
+
+/* ===== 4. Offre, paywall, fin d'essai ===== */
+html[data-ds="2"] .pub-join .mt-auto{padding-top:20px}
+html[data-ds="2"] .pub-unlock{background:rgb(var(--pi-card) / .94);border:1px solid rgb(var(--pi-border));border-radius:8px;padding:14px 20px;max-width:calc(100% - 24px)}
+
+/* ===== 5. Accueil du nouveau membre (/welcome) : les couleurs en dur du gabarit passent en jetons ===== */
+html[data-ds="2"] .wq-card.on{border-color:rgb(var(--pi-accent))!important;background:rgb(var(--pi-accent) / .12)!important}
+html[data-ds="2"] .wq-card.on .wq-box{background:rgb(var(--pi-accent-fill));border-color:rgb(var(--pi-accent-fill))}
+html[data-ds="2"] .wq-wrap span.h-1[style*="8b5cf6"]{background:rgb(var(--pi-accent-fill))!important}
+html[data-ds="2"] .wq-wrap span.h-1[style*="--pi-hover"]{background:rgb(var(--pi-hover))!important}
+html[data-ds="2"] .wq-card,html[data-ds="2"] .wq-startcard{background:rgb(var(--pi-card))}
+
+/* ===== 6. Charts (/charts) : le filtre par famille passait à 10,5 px au bureau ===== */
+html[data-ds="2"] .cb-fam{font-size:var(--pi-t12)}
+
+/* ===== 7. Page changes : un avant/après de page réécrite (un bloc de texte copié) tient sur 3 lignes, le lien « Page » mène à la source ===== */
+html[data-ds="2"] .pc-diff{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:100%}

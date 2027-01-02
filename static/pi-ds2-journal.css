@@ -1,0 +1,62 @@
+/* Design v2 (flag design2) : Journal, portefeuilles, outils de My desk, laboratoires et historiques. Chargé après pi-theme2.css, drapeau allumé seulement.
+   Règles : sélecteurs préfixés html[data-ds="2"], couleur = rgb(var(--pi-x)), taille = var(--pi-tNN), jamais un hex ni un px de texte. */
+
+/* ===== /flowmap : légende de la carte (paire cyan et sable des calls et des puts), tuiles lisibles ===== */
+html[data-ds="2"] .ds-fleg{display:flex;align-items:flex-end;gap:2px}
+html[data-ds="2"] .ds-fleg span{display:inline-flex;flex-direction:column;align-items:center;min-width:3.2rem}
+html[data-ds="2"] .ds-fleg i{display:block;width:100%;height:.7rem;border-radius:2px;border:1px solid rgb(var(--pi-border))}
+html[data-ds="2"] .ds-fleg b{font-weight:400;font-size:var(--pi-t11);line-height:1.3;color:rgb(var(--pi-ink-mute))}
+@media (max-width:639px){html[data-ds="2"] .ds-fleg b{font-size:var(--pi-t12)}}
+
+/* ===== Journal : une couleur, un métier =====
+   Le côté d'un trade (short, BUY ou SELL) et ses étiquettes ne sont ni un gain ni une perte : encre neutre. Vert et rouge restent pour le gain et la perte. */
+html[data-ds="2"] .jn-short,html[data-ds="2"] .jn-tag{background:rgb(var(--pi-band))!important;color:rgb(var(--pi-ink-mute))!important}
+html[data-ds="2"] .jn-side{color:rgb(var(--pi-ink))!important}
+/* un chiffre, un état ou un nom de profil n'est pas un lien : encre, pas violet */
+html[data-ds="2"] .jn-data{color:rgb(var(--pi-ink))!important}
+html[data-ds="2"] .jn-shortbar{background:rgb(var(--pi-ink-3))!important}
+
+/* ===== /rotation-model : graphique SVG dessiné en 660 de large ; au téléphone il garde sa taille (défilement) pour que le texte atteigne 12 px ===== */
+@media (max-width:639px){
+  html[data-ds="2"] .jn-rotsvg{min-width:700px!important}
+  html[data-ds="2"] .jn-rotsvg text{font-size:var(--pi-t12)}
+}
+
+/* ===== filtres : un seul dessin, ds-chip ; l'actif est posé par la classe bg-accent/10 du gabarit ===== */
+html[data-ds="2"] .ds-chip{text-decoration:none;cursor:pointer}
+html[data-ds="2"] .ds-chip.bg-accent\/10{background:rgb(var(--pi-accent) / .12);border-color:rgb(var(--pi-accent) / .45);color:rgb(var(--pi-accent-ink));font-weight:600}
+html[data-ds="2"] .ds-chip span.opacity-60{opacity:1;color:rgb(var(--pi-ink-3));font-weight:400}
+html[data-ds="2"] .ds-chip.bg-accent\/10 span.opacity-60{color:rgb(var(--pi-accent-ink))}
+html[data-ds="2"] .ds-chip:not(.bg-accent\/10):hover{color:rgb(var(--pi-ink))}
+
+/* ===== /flow-desk (bloc <style> du gabarit : tailles écrites en rem et en px, violet de texte) ===== */
+html[data-ds="2"] .ft-h,
+html[data-ds="2"] .ft-t th,
+html[data-ds="2"] .ft-pill,
+html[data-ds="2"] .ft-tag,
+html[data-ds="2"] .ft-tog{font-size:var(--pi-t11)}
+html[data-ds="2"] .ft-tab,
+html[data-ds="2"] .ft-t,
+html[data-ds="2"] .ft-t td,
+html[data-ds="2"] .ft-rail a{font-size:var(--pi-t12)}
+@media (max-width:639px){
+  html[data-ds="2"] .ft-h,
+  html[data-ds="2"] .ft-t th,
+  html[data-ds="2"] .ft-pill,
+  html[data-ds="2"] .ft-tag,
+  html[data-ds="2"] .ft-tog{font-size:var(--pi-t12)}
+}
+html[data-ds="2"] .ft-tab.on,html[data-ds="2"] .ft-tog.on,html[data-ds="2"] .ft-rail a.on{color:rgb(var(--pi-accent-ink))}
+/* côté calls et puts du flow : paire cyan et sable, texte en encre (jamais vert et rouge) */
+html[data-ds="2"] td[data-s="calls"] .ft-pill{background:rgb(var(--pi-series-2) / .18);border-color:rgb(var(--pi-series-2) / .55);color:rgb(var(--pi-ink))}
+html[data-ds="2"] td[data-s="puts"] .ft-pill{background:rgb(var(--pi-series-3) / .22);border-color:rgb(var(--pi-series-3) / .6);color:rgb(var(--pi-ink))}
+
+/* ===== pages dont une grille débordait à 390 px (case à contenu large, champ fichier) : les cases peuvent rétrécir ===== */
+html[data-ds="2"] .jn-page .grid>*{min-width:0}
+html[data-ds="2"] .jn-page input[type="file"]{max-width:100%}
+
+/* ===== /models/<book>, /models/research : tailles écrites en rem dans le gabarit (0,7 et 0,75 rem sont sous 11 px) ===== */
+html[data-ds="2"] .jn-page [style*="font-size:.7rem"],html[data-ds="2"] .jn-page [style*="font-size:.75rem"]{font-size:var(--pi-t11)!important}
+@media (max-width:639px){
+  html[data-ds="2"] .jn-page [style*="font-size:.7rem"],html[data-ds="2"] .jn-page [style*="font-size:.75rem"]{font-size:var(--pi-t12)!important}
+}
